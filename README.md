@@ -6,7 +6,7 @@ Stránka `index.html` je vygenerovaná skriptem `make.py` z kapelní Google tabu
 (stáhne ji přes `rclone`). Úpravy vzhledu patří do `template.html`, ne do `index.html`.
 
 ```
-python3 make.py            # stáhne tabulku a sestaví index.html
+python3 make.py            # stáhne tabulku a sestaví index.html, pisnicky.html a distribuce.html
 ```
 
 Souřadnice obcí: [GeoNames](https://www.geonames.org/) (`data/CZ.txt`, CC BY 4.0, v repu není –
@@ -25,3 +25,8 @@ Skript páruje soubory na kapelním Disku podle data `RRRR-MM-DD` na začátku n
   fotka papíru s textem, otevře se v náhledu Disku). Slovo „text“ za názvem se ignoruje
   (`Pozitivní myšlení text.jpg`). Datovaná verze `RRRR-MM-DD Název…` má přednost, mezi nedatovanými
   dokument před ostatními. Podsložka `Koncepty z přepisu (k opravě)/` → odkaz „koncept textu“.
+
+## Vydávání hudby
+
+`distribuce.html` je ručně psaná stránka o distributorech (`template-distribuce.html`, jen sdílí styl).
+Podklad a hlavní verze jsou v kapelních poznámkách; při změně upravit šablonu a pustit `make.py`.

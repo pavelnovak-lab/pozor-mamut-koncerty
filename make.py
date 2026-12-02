@@ -391,6 +391,7 @@ open(TU + '/nahled.html', 'w', encoding='utf-8').write(html)  # fragment pro ná
 open(TU + '/index.html', 'w', encoding='utf-8').write(cela)
 open(TU + '/pisnicky.html', 'w', encoding='utf-8').write(stranka('template-pisnicky.html', dict(
     katalog=katalog_web, playlistu=len(sl_koncerty), aktualizace=DATA['aktualizace']))[1])
+open(TU + '/distribuce.html', 'w', encoding='utf-8').write(stranka('template-distribuce.html', {})[1])  # ručně psaný obsah
 print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, km {cesty.get("km")}; pisnicky.html: {len(katalog_web)} písniček')
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
