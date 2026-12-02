@@ -11,6 +11,12 @@ main li{margin:4px 0}
 .dtbl td:first-child{font-weight:600;white-space:nowrap}
 .dtbl td{font-size:14px}
 .kroky li b{font-family:var(--f-mono);font-weight:500;color:var(--accent);margin-right:6px}
+td.g{width:40%;min-width:56px;vertical-align:middle}
+.vydelky td:first-child{white-space:normal}
+.vydelky td:nth-child(2),.vydelky td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.vydelky td,.vydelky th{padding-inline:6px}td.g{width:25%}}
+td.g .t{display:block;height:14px;background:var(--panel);border-radius:0 4px 4px 0;overflow:hidden}
+td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);border-radius:0 4px 4px 0}
 .zdroje{font-size:14px;columns:2 24em}
 .zdroje li{break-inside:avoid}
 </style>
@@ -30,16 +36,16 @@ main li{margin:4px 0}
 
   <section id="shrnuti">
     <h2>Shrnutí</h2>
-    <p>Jdeme teda do vydávání singlů (klidně i dva songy na jednom vydání). Bez distributora vydávat nejde, alespoň teda ne na Spotify, který je asi pro vás synonymum pro „zveřejnění vlastní hudby na internetu“. Jen dodávám, že Spotify nám nejvíc nevydělává, je až třetí. Na špici je YouTube s polovinou všech výdělků, druhý Apple (iTunes a Apple Music). Něco přispěl dokonce i Facebook (což je teda za mě odporné a nejradši bych se těhle peněz symbolicky vzdal).</p>
-    <div class="tbl"><table class="dtbl"><thead><tr><th>Služba</th><th>USD</th><th>Podíl</th></tr></thead><tbody>
-      <tr><td>YouTube a YouTube Music</td><td>9,93</td><td>48,7 %</td></tr>
-      <tr><td>Apple (iTunes a Apple Music)</td><td>5,40</td><td>26,5 %</td></tr>
-      <tr><td>Spotify</td><td>4,21</td><td>20,6 %</td></tr>
-      <tr><td>Tidal</td><td>0,70</td><td>3,4 %</td></tr>
-      <tr><td>Facebook</td><td>0,08</td><td>0,4 %</td></tr>
-      <tr><td>Amazon</td><td>0,03</td><td>0,1 %</td></tr>
-      <tr><td>TikTok</td><td>0,01</td><td>&lt; 0,1 %</td></tr>
-      <tr><td>Celkem</td><td>20,39</td><td>100 %</td></tr>
+    <p>Jdeme teda do vydávání singlů (klidně i dva songy na jednom vydání). Bez distributora vydávat nejde, alespoň teda ne na Spotify, který je asi pro vás synonymum pro „zveřejnění vlastní hudby na internetu“. Jen dodávám, že Spotify nám nejvíc nevydělává, je až třetí. Na špici je YouTube s polovinou všech výdělků, druhý Apple (iTunes a Apple Music). Něco přispěl dokonce i Facebook (což je teda za mě odporný a nejradši bych se těhle peněz symbolicky vzdal).</p>
+    <div class="tbl"><table class="dtbl vydelky"><thead><tr><th>Služba</th><th>USD</th><th>Podíl</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
+      <tr><td>YouTube a YouTube Music</td><td>9,93</td><td>48,7 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:48.7%"></i></span></td></tr>
+      <tr><td>Apple (iTunes a Apple Music)</td><td>5,40</td><td>26,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:26.5%"></i></span></td></tr>
+      <tr><td>Spotify</td><td>4,21</td><td>20,6 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:20.6%"></i></span></td></tr>
+      <tr><td>Tidal</td><td>0,70</td><td>3,4 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:3.4%"></i></span></td></tr>
+      <tr><td>Facebook</td><td>0,08</td><td>0,4 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.4%"></i></span></td></tr>
+      <tr><td>Amazon</td><td>0,03</td><td>0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.1%"></i></span></td></tr>
+      <tr><td>TikTok</td><td>0,01</td><td>&lt; 0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.05%"></i></span></td></tr>
+      <tr><td>Celkem</td><td>20,39</td><td>100 %</td><td class="g"></td></tr>
     </tbody></table></div>
     <p class="sub">Pozor Mamut u DistroKidu od roku 2021, podle přehledu příjmů k 23. 10. 2026. Služby v tabulce dávají 20,36 USD, zbylé 3 centy jsou nejspíš drobné služby mimo výřez screenu.</p>
     <p>Dvě nové písničky vydáme u DistroKidu, kde máme zaplaceno do 30. 6. 2027, a na jaře 2027 všechno přesuneme k RouteNote Free za $0 ročně. Předplatné Amuse pro kapelu Aft (skončila) zrušíme, její hudba ve službách zůstane.</p>
@@ -47,11 +53,11 @@ main li{margin:4px 0}
 
   <section id="postup">
     <h2>Co bych udělal</h2>
-    <p>Dvě nové písničky vydat hned u DistroKidu a před 30. 6. 2027 je i se singlem <i>Super zvíře</i> přesunout k RouteNote Free. Tarif DistroKidu už máme zaplacený a vydávání je v něm neomezené, takže písničky vyjdou bez příplatku za pár dní. Roční náklady pak klesnou z $48,98 (1 065 Kč) na $0 a hudbu už nesmaže neprošlá platba kartou.</p>
+    <p>Dvě nové písničky vydat hned u DistroKidu a před 30. 6. 2027 je i s první deskou přesunout k RouteNote Free. Tarif DistroKidu už máme zaplacený a vydávání je v něm neomezené, takže písničky vyjdou bez příplatku za pár dní. Roční náklady pak klesnou z $48,98 (1 065 Kč) na $0 a hudbu už nesmaže neprošlá platba kartou.</p>
     <ol class="kroky">
       <li><b>teď</b>vydat písničky u DistroKidu, odmítnout placené doplňky (hlavně Leave a Legacy) a zapsat si jejich ISRC a UPC.</li>
       <li><b>11. 1. 2027</b>zrušit předplatné Amuse pro Aft (obnovuje se 20. 1. 2027).</li>
-      <li><b>1. 4. 2027</b>nahrát k RouteNote <i>Super zvíře</i> i nové písničky se stejnými ISRC a UPC, stejným audiem, obalem a metadaty.</li>
+      <li><b>1. 4. 2027</b>nahrát k RouteNote první desku i nové písničky se stejnými ISRC a UPC, stejným audiem, obalem a metadaty.</li>
       <li><b>1. 6. 2027</b>ověřit zveřejnění a propojení skladeb, počkat 3–5 pracovních dní a pak vydání stáhnout z DistroKidu.</li>
       <li><b>21. 6. 2027</b>zrušit DistroKid a vybrat zůstatek (obnovuje se 30. 6. 2027).</li>
     </ol>
@@ -63,7 +69,7 @@ main li{margin:4px 0}
     <p class="sub">Od roku 2021 jsme za distribuci zaplatili $204,91 (4 455 Kč) a na streamech vydělali $24,68 (537 Kč).</p>
     <div class="tbl"><table class="dtbl"><thead><tr><th></th><th>Pozor Mamut</th><th>Aft</th></tr></thead><tbody>
       <tr><td>Distributor</td><td>DistroKid</td><td>Amuse</td></tr>
-      <tr><td>Tarif</td><td>Musician (1 umělec)</td><td>Boost Yearly</td></tr>
+      <tr><td>Tarif</td><td>Musician (1 kapela)</td><td>Boost Yearly</td></tr>
       <tr><td>Od</td><td>30. 6. 2021</td><td>20. 1. 2024</td></tr>
       <tr><td>Cena za rok</td><td>$24,99 (543 Kč); dříve $19,99, v roce 2024 $22,99</td><td>$23,99 (522 Kč)</td></tr>
       <tr><td>Další obnovení</td><td>30. 6. 2027</td><td>20. 1. 2027</td></tr>
@@ -77,8 +83,8 @@ main li{margin:4px 0}
     <h2>Srovnání distributorů</h2>
     <p class="sub">Pro kapelu s výdělkem kolem $4 ročně vychází nejlépe RouteNote Free: nestojí nic a hudba zůstane ve službách bez předplatného. Ceny k listopadu 2026.</p>
     <div class="tbl"><table class="dtbl"><thead><tr><th>Služba</th><th>Model</th><th>Cena</th><th>Výhody</th><th>Nevýhody</th></tr></thead><tbody>
-      <tr><td>Amuse</td><td>předplatné</td><td>$23,99 (522 Kč) ročně pro 1 umělce, $39,99 pro 2, $59,99 pro 3 a víc</td><td>hudba zůstane i po zrušení (pak provize 25 % a žádná nová vydání)</td><td>v nejlevnějším tarifu bere 15 % z YouTube Content ID</td></tr>
-      <tr><td>DistroKid</td><td>předplatné</td><td>$24,99 (543 Kč) ročně pro 1 umělce, $44,99 pro 2</td><td>rychlý, neomezené vydávání, 100 % honorářů</td><td>po vypršení hudba zmizí, pokud se každé vydání nepojistí za $29–49 (Leave a Legacy)</td></tr>
+      <tr><td>Amuse</td><td>předplatné</td><td>$23,99 (522 Kč) ročně pro 1 kapelu, $39,99 pro 2, $59,99 pro 3 a víc</td><td>hudba zůstane i po zrušení (pak provize 25 % a žádná nová vydání)</td><td>v nejlevnějším tarifu bere 15 % z YouTube Content ID</td></tr>
+      <tr><td>DistroKid</td><td>předplatné</td><td>$24,99 (543 Kč) ročně pro 1 kapelu, $44,99 pro 2</td><td>rychlý, neomezené vydávání, 100 % honorářů</td><td>po vypršení hudba zmizí, pokud se každé vydání nepojistí za $29–49 (Leave a Legacy)</td></tr>
       <tr><td>TuneCore</td><td>předplatné</td><td>od $24,99 (543 Kč) ročně</td><td>správa autorských práv (publishing)</td><td>z publishingu a sociálních sítí bere 20 %</td></tr>
       <tr><td>CD Baby</td><td>za vydání</td><td>$9,99 (217 Kč) singl, $14,99 (326 Kč) album</td><td>zaplatí se jednou, hudba zůstane navždy</td><td>bere 9 % honorářů</td></tr>
       <tr><td>Ditto</td><td>předplatné</td><td>$39 (848 Kč) ročně</td><td>bez provize</td><td>publishing placený zvlášť</td></tr>
@@ -132,7 +138,7 @@ main li{margin:4px 0}
     <h2>Nahrát přímo, bez distributora?</h2>
     <p class="sub">Pro kapelu z Česka to zatím nejde, distributor je potřeba dál.</p>
     <div class="tbl"><table class="dtbl"><thead><tr><th>Služba</th><th>Přímé nahrání</th><th>Poznámka</th></tr></thead><tbody>
-      <tr><td>Tidal</td><td>ano, v betaverzi</td><td>od listopadu 2025, jen pro umělce z USA; skladby zatím nevydělávají</td></tr>
+      <tr><td>Tidal</td><td>ano, v betaverzi</td><td>od listopadu 2025, jen pro kapely z USA; skladby zatím nevydělávají</td></tr>
       <tr><td>Apple Music</td><td>ne</td><td>Apple Music for Artists je jen profil a statistiky</td></tr>
       <tr><td>YouTube Music</td><td>ne</td><td>na YouTube kanál video nahrajeme, do YouTube Music jen přes distributora</td></tr>
       <tr><td>Spotify</td><td>ne</td><td>přímé nahrávání zrušili v roce 2019</td></tr>
