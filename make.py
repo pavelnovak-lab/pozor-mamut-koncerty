@@ -378,8 +378,14 @@ DATA = dict(sestava=SESTAVA, prvni=dict(akce=re.split(r' – ', prvni['akce'])[0
 obrys = json.load(open(TU + '/data/cz_obrys.json'))
 logo = open(LOGO, encoding='utf-8').read()
 ikona = '<link rel="icon" href="data:image/webp;base64,' + base64.b64encode(open(TU + '/data/logo.webp', 'rb').read()).decode() + '">\n'
+STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distribuce.html', 'Vydávání'),
+           ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+def nav(sablona):
+    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html'}[sablona]
+    return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
+        f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + '</nav>')
 def stranka(sablona, data):
-    html = open(TU + '/' + sablona, encoding='utf-8').read()
+    html = open(TU + '/' + sablona, encoding='utf-8').read().replace('__NAV__', nav(sablona))
     html = html.replace('__STYLE__', styl).replace('__DATA__', json.dumps(data, ensure_ascii=False)).replace('__OBRYS__', json.dumps(obrys)).replace('__LOGO__', logo)
     hlava, telo = html.split('<header', 1)
     return html, ('<!doctype html>\n<html lang="cs">\n<head>\n<meta charset="utf-8">\n'

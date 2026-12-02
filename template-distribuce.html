@@ -17,6 +17,13 @@ td.g{width:40%;min-width:56px;vertical-align:middle}
 @media (max-width:560px){.vydelky td,.vydelky th{padding-inline:6px}td.g{width:25%}}
 td.g .t{display:block;height:14px;background:var(--panel);border-radius:0 4px 4px 0;overflow:hidden}
 td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);border-radius:0 4px 4px 0}
+main h3{font:600 17px/1.3 var(--f-body);margin:22px 0 6px}
+.kdo li{margin:6px 0}
+.obaly{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin:16px 0 8px}
+.obaly figure{margin:0}
+.obaly img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 1px 3px rgb(0 0 0/.25)}
+.obaly figcaption{font-weight:600;margin-top:8px;font-size:15px}
+.obaly figcaption span{display:block;font:12px var(--f-mono);color:var(--muted);font-weight:400}
 .zdroje{font-size:14px;columns:2 24em}
 .zdroje li{break-inside:avoid}
 </style>
@@ -25,9 +32,10 @@ td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);borde
   <div class="wrap">
     __LOGO__
     <div class="hero">
-      <p class="eyebrow">Pozor Mamut · punk Jihlava · <a href="index.html" style="color:inherit">koncerty</a> · <a href="pisnicky.html" style="color:inherit">písničky</a> · vydávání</p>
+      <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
       <h1>Vydávání hudby</h1>
       <p class="lede">Jak dostáváme singly na Spotify, Apple Music a další streamovací služby: přes koho, za kolik, jak dlouho to trvá a jaký má být obal.</p>
+      __NAV__
     </div>
   </div>
 </header>
@@ -49,6 +57,14 @@ td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);borde
     </tbody></table></div>
     <p class="sub">Pozor Mamut u DistroKidu od roku 2021, podle přehledu příjmů k 23. 10. 2026. Služby v tabulce dávají 20,36 USD, zbylé 3 centy jsou nejspíš drobné služby mimo výřez screenu.</p>
     <p>Dvě nové písničky vydáme u DistroKidu, kde máme zaplaceno do 30. 6. 2027, a na jaře 2027 všechno přesuneme k RouteNote Free za $0 ročně. Předplatné Amuse pro kapelu Aft (skončila) zrušíme, její hudba ve službách zůstane.</p>
+      <h3>Kdo je kdo</h3>
+    <p><b>Distributor</b> je služba, která naše nahrávky doručí do Spotify, Apple Music, YouTube Music, Tidalu a dalších obchodů, přidělí jim kódy ISRC a UPC, vybírá za nás peníze z přehrávání a posílá je dál. Bere si za to roční předplatné, nebo provizi z výdělků. Sami do těch služeb nahrávat nemůžeme.</p>
+    <ul class="kdo">
+      <li><b>DistroKid</b>: distributor Pozor Mamut od roku 2021, roční předplatné. Když se nezaplatí, hudba zmizí.</li>
+      <li><b>Amuse</b>: distributor Aft, roční předplatné. Po zrušení hudba ve službách zůstane.</li>
+      <li><b>RouteNote</b>: distributor, ke kterému chceme přejít. Varianta Free nic nestojí, bere si 15 % z výdělků a hudba zůstane navždy.</li>
+      <li><b>TuneCore, CD Baby, Ditto</b>: další distributoři, se kterými jsme ceny jen porovnávali.</li>
+    </ul>
   </section>
 
   <section id="postup">
@@ -127,6 +143,14 @@ td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);borde
   <section id="obaly">
     <h2>Obaly singlů</h2>
     <p class="sub">Každý singl má barevné logo na jiném podkladu. Barvy jsou dopočítané tak, aby ladily s červenou a hnědou loga a celá řada vypadala jako jedna série.</p>
+    <div class="obaly">
+      <figure><img src="obrazky/obal-01-jihlavska-ganga.jpg" width="640" height="640" loading="lazy" alt="Návrh obalu singlu Jihlavská Ganga: barevné logo Pozor Mamut na podkladu #00525C"><figcaption>Jihlavská Ganga<span>podklad #00525C</span></figcaption></figure>
+      <figure><img src="obrazky/obal-02-posledni-kopretina.jpg" width="640" height="640" loading="lazy" alt="Návrh obalu singlu Poslední kopretina: barevné logo Pozor Mamut na podkladu #1D4A73"><figcaption>Poslední kopretina<span>podklad #1D4A73</span></figcaption></figure>
+      <figure><img src="obrazky/obal-03-vstat-a-jit.jpg" width="640" height="640" loading="lazy" alt="Návrh obalu singlu Vstát a jít: barevné logo Pozor Mamut na podkladu #473F72"><figcaption>Vstát a jít<span>podklad #473F72</span></figcaption></figure>
+      <figure><img src="obrazky/obal-04-muzy.jpg" width="640" height="640" loading="lazy" alt="Návrh obalu singlu Múzy: barevné logo Pozor Mamut na podkladu #5E4200"><figcaption>Múzy<span>podklad #5E4200</span></figcaption></figure>
+      <figure><img src="obrazky/obal-05-anarchoturista.jpg" width="640" height="640" loading="lazy" alt="Návrh obalu singlu Anarchoturista: barevné logo Pozor Mamut na podkladu #005540"><figcaption>Anarchoturista<span>podklad #005540</span></figcaption></figure>
+    </div>
+    <p class="legend">Návrh: barvy podkladu jsou dopočítané, pořadí i názvy se můžou změnit.</p>
     <ul>
       <li><b>Formát:</b> čtverec 3000 × 3000 px, RGB, JPG nebo PNG. To vyhoví všem distributorům (údaje o minimu u DistroKidu se liší: 1000, nebo 3000 px). Před vydáním ověřit při nahrávání.</li>
       <li><b>Text na obalu:</b> jen jméno kapely a název singlu, přesně jako v metadatech u distributora. Žádné webové adresy, kontakty, sociální sítě ani reklama, jinak obal neprojde kontrolou.</li>
