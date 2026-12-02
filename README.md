@@ -35,5 +35,5 @@ Podklad a hlavní verze jsou v kapelních poznámkách; při změně upravit ša
 
 `penize.html` sestavuje `penize.py` (volá ho `make.py`) z Google tabulek ve složce `Kapela/Peníze`
 na kapelním Disku. Faktury a objednávky (`objedn|faktur|kluboofk` v názvu, i soubory, které nejsou
-Google tabulka) vynechá. Z evidence triček vynechá sloupec „Akce / poznámka“ (jména kupujících).
+Google tabulka) vynechá. Z evidence triček ukáže jen tržbu, náklad a bilanci; vyúčtování koncertů je na konci.
 Nová tabulka ve složce se na stránce objeví sama.

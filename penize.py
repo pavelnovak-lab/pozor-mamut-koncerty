@@ -1,14 +1,14 @@
 """Stránka Peníze: Google tabulky z kapelního Disku Kapela/Peníze (kromě faktur) jako HTML tabulky.
 
 Volá make.py. Tabulky se renderují obecně (bloky oddělené prázdnými sloupci), takže nový list nebo
-nová tabulka ve složce se objeví sama. Evidence triček má vlastní souhrn a z prodejů vynechává sloupec
-s poznámkou (jsou v něm jména kupujících – stránka je veřejná)."""
+nová tabulka ve složce se objeví sama. Z evidence triček jde na stránku jen tržba, náklad a bilance."""
 import datetime as dt, html, io, json, re, subprocess
 import openpyxl
 
 SLOZKA = 'Kapela/Peníze/'
 VYNECHAT = re.compile(r'objedn|faktur|kluboofk', re.I)   # faktura za Kluboofku a podobné doklady
 TRICKA = re.compile(r'evidence trič', re.I)
+KONCERT = re.compile(r'koncert', re.I)
 BEZ_SLOUPCU = {'Akce / poznámka', 'Kontrola'}
 
 def e(t): return html.escape(str(t))
@@ -72,22 +72,16 @@ def tricka(wb):
         rows = [list(r) for r in wb['Přehled'].iter_rows(values_only=True)]
         i = next((k for k, r in enumerate(rows) if r and r[0] == 'Objednáno'), None)
         if i is not None:
-            pol = [(h, v) for h, v in zip(rows[i], rows[i + 1]) if h]
+            pol = [(h, v) for h, v in zip(rows[i], rows[i + 1]) if h in ('Tržba', 'Náklad', 'Bilance')]  # jen peníze; kusy jsou na webu triček
             out.append('<div class="kpis">' + ''.join(
                 f'<div class="kpi"><b class="{"minus" if isinstance(v, (int, float)) and v < 0 else ""}">{e(bunka(v, False))}</b><span>{e(h)}{" Kč" if h in ("Tržba", "Náklad", "Bilance") else " ks"}</span></div>'
                 for h, v in pol) + '</div>')
-    if 'Prodeje' in wb.sheetnames:
-        rows = [list(r) for r in wb['Prodeje'].iter_rows(values_only=True)]
-        hl = rows[0]
-        sl = [c for c, h in enumerate(hl) if h and h not in BEZ_SLOUPCU and h != 'Zatím prodáno za']
-        data = [rows[0]] + [r for r in rows[1:] if r[0] is not None]
-        out.append('<p class="sub">Prodeje a dárky po kusech. Jména kupujících tu nejsou.</p>' + tabulka(data, sl))
     return '\n'.join(out)
 
 def sestav(root):
     seznam = json.loads(subprocess.run(['rclone', 'lsjson', root + SLOZKA], check=True, capture_output=True, text=True).stdout)
     sekce = []
-    for f in sorted(seznam, key=lambda f: (bool(TRICKA.search(f['Name'])), f['Name'])):
+    for f in sorted(seznam, key=lambda f: (bool(KONCERT.search(f['Name'])), bool(TRICKA.search(f['Name'])), f['Name'])):  # fond, trička, koncerty na konci
         if f['IsDir'] or f['Size'] != -1 or VYNECHAT.search(f['Name']): continue   # jen Google tabulky, bez faktur
         if not f['Name'].endswith('.xlsx'): continue
         raw = subprocess.run(['rclone', 'cat', '--drive-export-formats', 'xlsx', root + SLOZKA + f['Name']], check=True, capture_output=True).stdout
