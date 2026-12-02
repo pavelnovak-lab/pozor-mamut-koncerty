@@ -1,0 +1,38 @@
+<title>Mamut – peníze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+__STYLE__
+/* jen stránka Peníze: tabulky z Disku Kapela/Peníze, generuje penize.py */
+.ptab th{font:600 13px var(--f-body);letter-spacing:0;text-transform:none;color:var(--fg);background:var(--panel)}
+.ptab td,.ptab th{white-space:nowrap}
+.ptab td.n,.ptab th.n{text-align:right;font-variant-numeric:tabular-nums}
+.minus{color:var(--accent)}
+.lock{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--line);margin:0 0 20px}
+.kpi{background:var(--bg);padding:12px 12px 10px}
+.kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.tbl{margin-bottom:18px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    __LOGO__
+    <div class="hero">
+      <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
+      <h1>Peníze</h1>
+      <p class="lede">Kapelní fond, vyúčtování koncertů a trička. Opsané z tabulek na kapelním Disku, aktualizuje se každou noc.</p>
+      __NAV__
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+__PENIZE__
+</main>
+<footer><div class="wrap">
+  Z tabulek ve složce Kapela/Peníze na kapelním Disku (bez faktur). * Tabulky se otevřou jen členům kapely. Aktualizováno __AKT__.
+  Web kapely: <a href="https://pozormamut.cz/" target="_blank" rel="noopener">pozormamut.cz</a>.
+</div></footer>

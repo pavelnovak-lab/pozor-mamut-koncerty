@@ -379,9 +379,9 @@ obrys = json.load(open(TU + '/data/cz_obrys.json'))
 logo = open(LOGO, encoding='utf-8').read()
 ikona = '<link rel="icon" href="data:image/webp;base64,' + base64.b64encode(open(TU + '/data/logo.webp', 'rb').read()).decode() + '">\n'
 STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distribuce.html', 'Vydávání'),
-           ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+           ('penize.html', 'Peníze'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
 def nav(sablona):
-    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html'}[sablona]
+    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
         f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + '</nav>')
 def stranka(sablona, data):
@@ -398,6 +398,12 @@ open(TU + '/index.html', 'w', encoding='utf-8').write(cela)
 open(TU + '/pisnicky.html', 'w', encoding='utf-8').write(stranka('template-pisnicky.html', dict(
     katalog=katalog_web, playlistu=len(sl_koncerty), aktualizace=DATA['aktualizace']))[1])
 open(TU + '/distribuce.html', 'w', encoding='utf-8').write(stranka('template-distribuce.html', {})[1])  # ručně psaný obsah
+import penize  # tabulky z Disku Kapela/Peníze; při chybě stránku nechá být, ať nespadne celý web
+try:
+    open(TU + '/penize.html', 'w', encoding='utf-8').write(stranka('template-penize.html', {})[1]
+        .replace('__PENIZE__', penize.sestav(ROOT)).replace('__AKT__', DATA['aktualizace']))
+except Exception as ex:
+    print('penize.html se nepodařilo sestavit:', ex)
 print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, km {cesty.get("km")}; pisnicky.html: {len(katalog_web)} písniček')
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
