@@ -1,4 +1,10 @@
-"""Poslechovost Pozor Mamut z last.fm (oficiální API, klíč v ~/Dropbox/config/lastfm.env).
+"""Poslechovost Pozor Mamut z last.fm.
+
+Od 1. 12. 2026 chce last.fm na API klíč předplatné Pro (4,99 €/měs.), proto se data plní RUČNĚ:
+do data/lastfm.json se přepíšou čísla ze stránky last.fm/music/Pozor+Mamut/+tracks (All time)
+a z přehledu umělce (Listeners, Scrobbles). U písničky stačí posluchači ("l"); přehrání ("p")
+jen když jsou známá, jinak 0. "zdroj": "ručně". Kdyby někdy byl klíč
+(LASTFM_API_KEY v ~/Dropbox/config/lastfm.env), stáhne se vše samo přes API.
 
 sestav() vrátí HTML pro stránku poslechy.html. Každé úspěšné stažení uloží do data/lastfm.json
 (když API nejde, použije se poslední uložený stav) a jednou denně připíše řádek do
@@ -63,8 +69,8 @@ def data():
             return d, None
         except Exception as ex:
             chyba = str(ex)
-    else:
-        chyba = 'chybí API klíč (LASTFM_API_KEY v ~/Dropbox/config/lastfm.env)'
+    elif not os.path.exists(SNIMEK):
+        chyba = 'chybí data/lastfm.json i API klíč'
     if os.path.exists(SNIMEK):
         return json.load(open(SNIMEK, encoding='utf-8')), chyba
     raise RuntimeError(chyba)
@@ -74,48 +80,63 @@ def cislo(n):
     return f'{n:,}'.replace(',', ' ')
 
 
-def tabulka(radky, sloupce, nmax):
+def tabulka(radky, nazev_sl, klic_sl, popisky):
+    """klic_sl: 'p' nebo 'l' – podle čeho je pruh; popisky: [(klíč, nadpis)] číselných sloupců."""
     e = html.escape
-    out = ['<div class="tbl"><table class="lfm"><thead><tr><th class="n">#</th><th>' + sloupce[0] + '</th>'
-           '<th class="n">Přehrání</th><th class="g" aria-hidden="true"></th>'
-           + ('<th class="n">Posluchači</th>' if 'l' in sloupce[1] else '') + '</tr></thead><tbody>']
+    nmax = max(r[klic_sl] for r in radky) or 1
+    out = ['<div class="tbl"><table class="lfm"><thead><tr><th class="n">#</th><th>' + nazev_sl + '</th>'
+           + ''.join(f'<th class="n">{n}</th>' for _, n in popisky) + '<th class="g" aria-hidden="true"></th></tr></thead><tbody>']
     for i, r in enumerate(radky, 1):
         nazev = f'<a href="{e(r["u"])}" target="_blank" rel="noopener">{e(r["n"])}</a>' if r.get('u') else e(r['n'])
-        out.append(f'<tr><td class="n">{i}</td><td>{nazev}</td><td class="n">{cislo(r["p"])}</td>'
-                   f'<td class="g"><span class="t"><i style="width:{r["p"] / nmax * 100:.1f}%"></i></span></td>'
-                   + (f'<td class="n">{cislo(r["l"])}</td>' if 'l' in sloupce[1] else '') + '</tr>')
+        out.append(f'<tr><td class="n">{i}</td><td>{nazev}</td>'
+                   + ''.join(f'<td class="n">{cislo(r[k])}</td>' for k, _ in popisky)
+                   + f'<td class="g"><span class="t"><i style="width:{r[klic_sl] / nmax * 100:.1f}%"></i></span></td></tr>')
     out.append('</tbody></table></div>')
     return '\n'.join(out)
 
 
 def sestav():
     d, chyba = data()
-    sk = [s for s in d['skladby'] if s['p'] > 0]
-    al = [a for a in d['alba'] if a['p'] > 0]
-    nej = sk[0] if sk else None
-    h = ['<section>', '<h2>Celkem</h2>',
-         '<div class="kpis">'
+    e = html.escape
+    sk = [s for s in d['skladby'] if s.get('p') or s.get('l')]
+    al = [a for a in d['alba'] if a.get('p')]
+    maP = any(s.get('p') for s in sk)  # ručně opsaná data mají jen posluchače
+    for s in sk:
+        s.setdefault('p', 0); s.setdefault('l', 0)
+    sk.sort(key=lambda s: -(s['p'] if maP else s['l']))  # stabilně: při shodě pořadí jako na last.fm
+    odkaz = e(d['url'])
+    h = ['<section>',
+         f'<p><a class="lfmbtn" href="{odkaz}" target="_blank" rel="noopener">Pozor Mamut na last.fm ↗</a></p>',
+         '<h2>Celkem</h2>', '<div class="kpis">'
          f'<div class="kpi"><b>{cislo(d["posluchaci"])}</b><span>posluchačů</span></div>'
          f'<div class="kpi"><b>{cislo(d["prehrani"])}</b><span>přehrání (scrobblů)</span></div>'
-         f'<div class="kpi"><b>{len(sk)}</b><span>písniček s poslechem</span></div>'
-         '</div>']
-    if nej:
-        h.append(f'<p>Nejposlouchanější je <b>{html.escape(nej["n"])}</b> ({cislo(nej["p"])}× přehraná).</p>')
+         + ('' if d.get('zdroj') == 'ručně' else f'<div class="kpi"><b>{len(sk)}</b><span>písniček s poslechem</span></div>')
+         + '</div>']
+    if sk:
+        k = 'p' if maP else 'l'
+        top = [s for s in sk if s[k] == sk[0][k]]
+        jm = ' a '.join(f'<b>{e(s["n"])}</b>' for s in top) if len(top) < 4 else f'{len(top)} písniček'
+        h.append(('Nejvíc ' + ('přehrání' if maP else 'posluchačů') + (' mají ' if len(top) > 1 else ' má ')
+                  + jm + f' ({cislo(sk[0][k])}).').join(['<p>', '</p>']))
     h.append('</section>')
     if sk:
         h += ['<section>', '<h2>Písničky</h2>',
-              '<p class="lead">Za celou dobu, seřazené podle počtu přehrání. Posluchač = jeden účet na last.fm.</p>',
-              tabulka(sk, ('Písnička', 'pl'), sk[0]['p']), '</section>']
+              '<p class="lead">Za celou dobu, seřazené podle počtu ' + ('přehrání' if maP else 'posluchačů')
+              + '. Posluchač = jeden účet na last.fm, který písničku aspoň jednou přehrál.</p>',
+              tabulka(sk, 'Písnička', 'p' if maP else 'l',
+                      [('p', 'Přehrání'), ('l', 'Posluchači')] if maP else [('l', 'Posluchači')]), '</section>']
     if al:
-        h += ['<section>', '<h2>Alba a singly</h2>', tabulka(al, ('Vydání', 'p'), al[0]['p']), '</section>']
+        h += ['<section>', '<h2>Alba a singly</h2>', tabulka(al, 'Vydání', 'p', [('p', 'Přehrání')]), '</section>']
+    rucne = d.get('zdroj') == 'ručně'
     h += ['<section>', '<h2>Co to čísla znamenají</h2>',
           '<p>Last.fm počítá jen poslechy lidí, kteří mají účet na last.fm a zapnuté „scrobblování“ '
           '(odesílání toho, co hrají, ze Spotify, YouTube Music, přehrávače v počítači…). Je to tedy malý vzorek, '
           'ne všechna přehrání. Skutečná přehrání a peníze ukazuje DistroKid, viz <a href="distribuce.html">Vydávání</a>.</p>',
-          f'<p><a href="{html.escape(d["url"])}" target="_blank" rel="noopener">Pozor Mamut na last.fm</a> · '
-          f'staženo {d["stazeno"]}' + (' (starší snímek, nové stažení selhalo)' if chyba else '') + '.</p>',
+          f'<p><a href="{odkaz}" target="_blank" rel="noopener">Pozor Mamut na last.fm</a> · '
+          + (f'opsáno ručně {d["stazeno"][:10]}' if rucne else f'staženo {d["stazeno"]}')
+          + (' (starší snímek, nové stažení selhalo)' if chyba and not rucne else '') + '.</p>',
           '</section>']
-    return '\n'.join(h), d['stazeno']
+    return '\n'.join(h), d['stazeno'][:10] if rucne else d['stazeno']
 
 
 if __name__ == '__main__':

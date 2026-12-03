@@ -37,3 +37,8 @@ Podklad a hlavní verze jsou v kapelních poznámkách; při změně upravit ša
 na kapelním Disku. Faktury a objednávky (`objedn|faktur|kluboofk` v názvu, i soubory, které nejsou
 Google tabulka) vynechá. Z evidence triček ukáže jen tržbu, náklad a bilanci; vyúčtování koncertů je na konci.
 Nová tabulka ve složce se na stránce objeví sama.
+
+## Poslechy (last.fm)
+`poslechy.html` sestavuje `lastfm.py` z `data/lastfm.json`. Last.fm od 1. 12. 2026 chce na API předplatné Pro,
+proto se čísla opisují ručně ze stránky last.fm/music/Pozor+Mamut/+tracks (All time) a z přehledu umělce:
+`posluchaci`, `prehrani` a u písniček `l` (posluchači), případně `p` (přehrání). Pak `python3 make.py`.
