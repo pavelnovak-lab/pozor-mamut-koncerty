@@ -151,6 +151,30 @@ a{color:var(--accent)}
 .kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .tbl{margin-bottom:18px}
+/* tabulka plateb: výdaj červeně, příjem zeleně, převod neutrálně (barvy i pro tmavý motiv) */
+:root{--vydaj:#B42318;--prijem:#1F7A3A;--prevod:#6E5F60;--vydaj-bg:#FBEDEB;--prijem-bg:#EAF5EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vydaj:#FF8F85;--prijem:#7FD99A;--prevod:#BCA585;--vydaj-bg:#3A1F1E;--prijem-bg:#1B2E21}}
+:root[data-theme="dark"]{--vydaj:#FF8F85;--prijem:#7FD99A;--prevod:#BCA585;--vydaj-bg:#3A1F1E;--prijem-bg:#1B2E21}
+.vydaj{color:var(--vydaj)}.prijem{color:var(--prijem)}.prevod{color:var(--prevod)}
+.plat td,.plat th,.vyr td,.vyr th{vertical-align:top}
+.plat td.n,.plat th.n,.vyr td.n,.vyr th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plat td.d{white-space:nowrap;color:var(--muted);font-size:13px}
+.plat tr.t-vydaj td.kc{color:var(--vydaj);font-weight:600}
+.plat tr.t-prijem td.kc{color:var(--prijem);font-weight:600}
+.plat tr.t-prevod td.kc{color:var(--prevod)}
+.plat tr.t-vydaj td:first-child{box-shadow:inset 3px 0 var(--vydaj)}
+.plat tr.t-prijem td:first-child{box-shadow:inset 3px 0 var(--prijem)}
+.plat tr.t-prevod td:first-child{box-shadow:inset 3px 0 var(--line)}
+.plat tr.t-prijem{background:var(--prijem-bg)}
+.plat td.st{text-align:center;font-weight:700}
+.plat td.st.ok{color:var(--prijem)}.plat td.st.ceka{color:var(--vydaj)}
+.plat .pozn{font-size:12.5px;color:var(--muted);margin-top:2px}
+.plat .ucet{font-size:12.5px;color:var(--muted)}
+.plat .sym{display:inline-block;width:1.3em;text-align:center}
+.vyr td.n{font-weight:600}
+.bil{font-size:14px;margin:-4px 0 8px}
+.leg{line-height:1.9}
+@media (max-width:560px){.plat td,.plat th{padding-inline:4px}.plat td.d{font-size:11.5px;white-space:normal;width:3.6em}.plat .zct{display:none}.plat td.zc{text-align:center}.plat .sym{font-size:18px}.kpi b{font-size:clamp(20px,6.4vw,30px)}}
 </style>
 
 </head>
@@ -202,26 +226,42 @@ a{color:var(--accent)}
 <p class="sub"><a href="https://docs.google.com/spreadsheets/d/1luGyISeKhx0b-KkwSasC2di3emXQPOeEvi9Eqmzby8k/edit" target="_blank" rel="noopener">Otevřít tabulku<span class="lock">*</span></a> · <a href="https://pavelnovak-lab.github.io/pozor-mamut-merch/">Stav skladu triček</a></p>
 <div class="kpis"><div class="kpi"><b class="">4 350</b><span>Tržba Kč</span></div><div class="kpi"><b class="">21 674,40</b><span>Náklad Kč</span></div><div class="kpi"><b class="minus">−17 324,40</b><span>Bilance Kč</span></div></div>
 </section>
-<section id="koncert-mlada-boleslav-a-modr-vopice">
-<h2>Koncert Mlada Boleslav a Modrá Vopice</h2>
-<p class="sub"><a href="https://docs.google.com/spreadsheets/d/1--CfgwbdeQFLyI9nbUDFvy5wa5DfpnbeHy-GPZ4XQ3o/edit" target="_blank" rel="noopener">Otevřít tabulku<span class="lock">*</span></a></p>
-<div class="tbl"><table class="ptab"><tbody>
-<tr><th>Mladá Boleslav</th><th>Za co?</th><th>Kolik</th><th>Platil / dostal</th><th>Poznámka</th><th>Převody Zenk -&gt; Pavel / Olda</th><th></th></tr>
-<tr><td></td><td>Zvukař</td><td class="n minus">−3 500</td><td>Pavel</td><td></td><td class="n">400</td><td></td></tr>
-<tr><td></td><td>Bermuskej kvádr</td><td class="n minus">−500</td><td>Pavel</td><td></td><td></td><td></td></tr>
-<tr><td></td><td>Vybráno</td><td class="n">1 700</td><td>Pavel</td><td></td><td></td><td></td></tr>
-<tr><td></td><td>Tričko</td><td class="n">300</td><td>Pavel</td><td>Vzal si na zkušebně 22. 11. 2026</td><td>O cenu trička pouze zmenšuji dluh.</td><td></td></tr>
-<tr><td></td><td>Celkem</td><td class="n minus">−2 000</td><td></td><td></td><td></td><td></td></tr>
-<tr><td></td><td>Cesta</td><td class="n minus">−1 000</td><td>Olda</td><td>spíš víc ...</td><td>&gt; 0</td><td>?</td></tr>
-<tr><th>Praha</th><th>Za co?</th><th>Kolik</th><th>Platil / dostal</th><th>Pavluv díl...</th><th>Převody Zenk -&gt; Pavel / Olda</th><th>Zbývá k doplacení</th></tr>
-<tr><td></td><td>Lístek na baru (Vopice)</td><td class="n minus">−4 250</td><td>Pavel</td><td class="n">1 000</td><td class="n">1 500</td><td class="n">2 500</td></tr>
-<tr><td></td><td>Cesta</td><td class="n minus">−1 000</td><td>Olda</td><td></td><td></td><td></td></tr>
-<tr><th></th><th></th><th></th><th>Benzín</th><th></th><th></th><th></th></tr>
-<tr><td></td><td></td><td></td><td>Pavel -&gt; Olda</td><td class="n">200</td><td></td><td></td></tr>
-<tr><th></th><th></th><th></th><th>Zenk -&gt; Olda</th><th>&gt; 0</th><th></th><th></th></tr>
-<tr><th></th><th></th><th></th><th>Zdeněk J. -&gt; Olda</th><th>?</th><th></th><th></th></tr>
-<tr><th></th><th></th><th></th><th>Koks -&gt; Olda</th><th>?</th><th></th><th></th></tr>
+<section id="mlad-boleslav-a-modr-vopice-platby-a-vyrovn-n">
+<h2>Mladá Boleslav a Modrá Vopice – platby a vyrovnání</h2>
+<p class="sub"><a href="https://docs.google.com/spreadsheets/d/1CapFHv17K8LnJPpJztliQF7AZ17k9L3MrZhkn87V1G8/edit" target="_blank" rel="noopener">Otevřít tabulku<span class="lock">*</span></a></p>
+<h3>Kdo komu dluží</h3>
+<div class="tbl"><table class="vyr"><thead><tr><th>Kdo</th><th class="n">Saldo</th><th>Stav</th></tr></thead><tbody>
+<tr><td>Pavel</td><td class="n prijem">+4 550</td><td>má dostat 4550 Kč</td></tr>
+<tr><td>Olda</td><td class="n prijem">+1 800</td><td>má dostat 1800 Kč</td></tr>
+<tr><td>Zenk</td><td class="n prijem">+1 900</td><td>má dostat 1900 Kč</td></tr>
+<tr><td>Zdeněk J.</td><td class="n prevod">0</td><td>zatím 0, nevyřízeno: 1</td></tr>
+<tr><td>Koks</td><td class="n prevod">0</td><td>zatím 0, nevyřízeno: 1</td></tr>
+<tr><td>Ivka</td><td class="n prevod">0</td><td>vyrovnáno ✓</td></tr>
+<tr><td><span title="Kapela">🦣 Kapela</span></td><td class="n vydaj">−8 250</td><td>kapela dluží 8250 Kč</td></tr>
 </tbody></table></div>
+<p class="sub">Saldo + = má dostat, − = má doplatit; u kapely − = kapela dluží členům. Počítají se jen zaplacené platby.</p>
+<h3>Mladá Boleslav, Willax klub · 14. 11. 2026</h3>
+<p class="bil">Za kapelu: výdaje <b class="vydaj">−5 000</b> · příjmy <b class="prijem">+1 700</b> · výsledek <b class="vydaj">−3 300 Kč</b></p>
+<div class="tbl"><table class="plat"><thead><tr><th>Datum</th><th>Za co</th><th>Kdo → komu</th><th class="n">Kč</th><th title="Stav">Stav</th></tr></thead><tbody>
+<tr class="t-vydaj"><td class="d">14. 11. 2026</td><td class="zc"><span class="sym" title="Zvukař" aria-hidden="true">🎚️</span> <span class="zct">Zvukař</span></td><td>Pavel → <span title="Zvukař">🎚️ Zvukař</span> <span class="ucet">(za kapela)</span></td><td class="n kc" title="výdaj">− 3 500</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-vydaj"><td class="d">14. 11. 2026</td><td class="zc"><span class="sym" title="Pozvaná kapela" aria-hidden="true">🎸</span> <span class="zct">Pozvaná kapela</span></td><td>Pavel → <span title="Pozvaná kapela">🎸 Pozvaná kapela</span> <span class="ucet">(za kapela)</span><div class="pozn">Bermudský kvádr</div></td><td class="n kc" title="výdaj">− 500</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prijem"><td class="d">14. 11. 2026</td><td class="zc"><span class="sym" title="Vstupné / vybráno" aria-hidden="true">🎟️</span> <span class="zct">Vstupné / vybráno</span></td><td><span title="Návštěvníci">👥 Návštěvníci</span> → Pavel <span class="ucet">(za kapela)</span><div class="pozn">Vybráno na koncertě; peníze má u sebe Pavel</div></td><td class="n kc" title="příjem">+ 1 700</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-vydaj"><td class="d">14. 11. 2026</td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Olda → <span title="Benzínka">⛽ Benzínka</span> <span class="ucet">(za kapela)</span><div class="pozn">Benzín (cesta); „spíš víc“</div></td><td class="n kc" title="výdaj">− 1 000</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prevod"><td class="d">15. 11. 2026</td><td class="zc"><span class="sym" title="Vyrovnání dluhu" aria-hidden="true">🤝</span> <span class="zct">Vyrovnání dluhu</span></td><td>Zenk → Pavel<div class="pozn">Za zvuk a kvádry</div></td><td class="n kc" title="převod">⇄ 400</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prevod"><td class="d">15. 11. 2026</td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Pavel → Olda<div class="pozn">Benzín Oldovi; za kterou cestu?</div></td><td class="n kc" title="převod">⇄ 200</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prevod"><td class="d">15. 11. 2026</td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Zenk → Olda<div class="pozn">Nevím kolik, možná víc než 200</div></td><td class="n kc" title="převod">?</td><td class="st ceka" title="zjistit">?</td></tr>
+<tr class="t-prevod"><td class="d">22. 11. 2026</td><td class="zc"><span class="sym" title="Tričko" aria-hidden="true">👕</span> <span class="zct">Tričko</span></td><td><span title="Kapela">🦣 Kapela</span> → Pavel<div class="pozn">vzal si na zkušebně; nic neplatil, jen se mu o cenu trička zmenšuje dluh kapely</div></td><td class="n kc" title="převod">⇄ 300</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prevod"><td class="d"></td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Zdeněk J. → Olda<div class="pozn">Benzín Oldovi; částka neznámá</div></td><td class="n kc" title="převod">?</td><td class="st ceka" title="zjistit">?</td></tr>
+<tr class="t-prevod"><td class="d"></td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Koks → Olda<div class="pozn">Benzín Oldovi; částka neznámá</div></td><td class="n kc" title="převod">?</td><td class="st ceka" title="zjistit">?</td></tr>
+</tbody></table></div>
+<h3>Praha, Modrá Vopice · 27. 11. 2026</h3>
+<p class="bil">Za kapelu: výdaje <b class="vydaj">−5 250</b> · příjmy <b class="prijem">+0</b> · výsledek <b class="vydaj">−5 250 Kč</b></p>
+<div class="tbl"><table class="plat"><thead><tr><th>Datum</th><th>Za co</th><th>Kdo → komu</th><th class="n">Kč</th><th title="Stav">Stav</th></tr></thead><tbody>
+<tr class="t-vydaj"><td class="d">27. 11. 2026</td><td class="zc"><span class="sym" title="Bar" aria-hidden="true">🍺</span> <span class="zct">Bar</span></td><td>Pavel → <span title="Bar">🍺 Bar</span> <span class="ucet">(za kapela)</span><div class="pozn">Lístek z baru, Modrá Vopice (bar); celý lístek 4 250 Kč, foto: Lístek_z_baru_z_Modré_Vopice_2026-11.png</div></td><td class="n kc" title="výdaj">− 4 250</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-vydaj"><td class="d">27. 11. 2026</td><td class="zc"><span class="sym" title="Benzín" aria-hidden="true">⛽</span> <span class="zct">Benzín</span></td><td>Olda → <span title="Benzínka">⛽ Benzínka</span> <span class="ucet">(za kapela)</span><div class="pozn">Benzín (cesta)</div></td><td class="n kc" title="výdaj">− 1 000</td><td class="st ok" title="zaplaceno">✓</td></tr>
+<tr class="t-prevod"><td class="d">30. 11. 2026</td><td class="zc"><span class="sym" title="Bar" aria-hidden="true">🍺</span> <span class="zct">Bar</span></td><td>Zenk → Pavel<div class="pozn">Za lístek z baru</div></td><td class="n kc" title="převod">⇄ 1 500</td><td class="st ok" title="zaplaceno">✓</td></tr>
+</tbody></table></div>
+<p class="sub leg"><span class="vydaj">− výdaj</span> · <span class="prijem">+ příjem</span> · <span class="prevod">⇄ převod mezi námi</span> · ✓ zaplaceno · ⏳ čeká · ? ověřit nebo zjistit · 🎚️ zvukař 🎸 pozvaná kapela 🍺 bar ⛽ benzín 🎟️ vstupné 💰 honorář 👕 tričko 🤝 vyrovnání dluhu 🦣 kapela 👥 návštěvníci</p>
 </section>
 </main>
 <footer><div class="wrap">

@@ -15,6 +15,30 @@ __STYLE__
 .kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .tbl{margin-bottom:18px}
+/* tabulka plateb: výdaj červeně, příjem zeleně, převod neutrálně (barvy i pro tmavý motiv) */
+:root{--vydaj:#B42318;--prijem:#1F7A3A;--prevod:#6E5F60;--vydaj-bg:#FBEDEB;--prijem-bg:#EAF5EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vydaj:#FF8F85;--prijem:#7FD99A;--prevod:#BCA585;--vydaj-bg:#3A1F1E;--prijem-bg:#1B2E21}}
+:root[data-theme="dark"]{--vydaj:#FF8F85;--prijem:#7FD99A;--prevod:#BCA585;--vydaj-bg:#3A1F1E;--prijem-bg:#1B2E21}
+.vydaj{color:var(--vydaj)}.prijem{color:var(--prijem)}.prevod{color:var(--prevod)}
+.plat td,.plat th,.vyr td,.vyr th{vertical-align:top}
+.plat td.n,.plat th.n,.vyr td.n,.vyr th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plat td.d{white-space:nowrap;color:var(--muted);font-size:13px}
+.plat tr.t-vydaj td.kc{color:var(--vydaj);font-weight:600}
+.plat tr.t-prijem td.kc{color:var(--prijem);font-weight:600}
+.plat tr.t-prevod td.kc{color:var(--prevod)}
+.plat tr.t-vydaj td:first-child{box-shadow:inset 3px 0 var(--vydaj)}
+.plat tr.t-prijem td:first-child{box-shadow:inset 3px 0 var(--prijem)}
+.plat tr.t-prevod td:first-child{box-shadow:inset 3px 0 var(--line)}
+.plat tr.t-prijem{background:var(--prijem-bg)}
+.plat td.st{text-align:center;font-weight:700}
+.plat td.st.ok{color:var(--prijem)}.plat td.st.ceka{color:var(--vydaj)}
+.plat .pozn{font-size:12.5px;color:var(--muted);margin-top:2px}
+.plat .ucet{font-size:12.5px;color:var(--muted)}
+.plat .sym{display:inline-block;width:1.3em;text-align:center}
+.vyr td.n{font-weight:600}
+.bil{font-size:14px;margin:-4px 0 8px}
+.leg{line-height:1.9}
+@media (max-width:560px){.plat td,.plat th{padding-inline:4px}.plat td.d{font-size:11.5px;white-space:normal;width:3.6em}.plat .zct{display:none}.plat td.zc{text-align:center}.plat .sym{font-size:18px}.kpi b{font-size:clamp(20px,6.4vw,30px)}}
 </style>
 
 <header class="band">
