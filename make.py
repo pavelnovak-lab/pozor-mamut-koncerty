@@ -383,17 +383,21 @@ STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distri
 import lastfm
 if not (lastfm.klic() or os.path.exists(lastfm.SNIMEK)):  # Poslechy v menu, až budou data z last.fm
     STRANKY = [s for s in STRANKY if s[0] != 'poslechy.html']
+# přepínač motivu: tlačítko v menu, skript v <head> (bez probliknutí) a obsluha kliknutí na konci <body>
+MOTIV_HEAD = '<script>try{var m=localStorage.getItem("mamut-motiv");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>\n'
+MOTIV_BTN = '<button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
+MOTIV_JS = '<script>\ndocument.querySelectorAll(".motiv").forEach(b=>b.addEventListener("click",()=>{\n  const sys=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";\n  const nov=(document.documentElement.dataset.theme||sys)==="dark"?"light":"dark";\n  try{nov===sys?localStorage.removeItem("mamut-motiv"):localStorage.setItem("mamut-motiv",nov)}catch(e){}\n  document.documentElement.dataset.theme=nov;dispatchEvent(new Event("mamut-motiv"));\n}));\n</script>\n'
 def nav(sablona):
     tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
-        f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + '</nav>')
+        f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + MOTIV_BTN + '</nav>')
 def stranka(sablona, data):
     html = open(TU + '/' + sablona, encoding='utf-8').read().replace('__NAV__', nav(sablona))
     html = html.replace('__STYLE__', styl).replace('__DATA__', json.dumps(data, ensure_ascii=False)).replace('__OBRYS__', json.dumps(obrys)).replace('__LOGO__', logo)
     hlava, telo = html.split('<header', 1)
     return html, ('<!doctype html>\n<html lang="cs">\n<head>\n<meta charset="utf-8">\n'
                   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                  + ikona + hlava + '</head>\n<body>\n<header' + telo + '\n</body>\n</html>\n')
+                  + MOTIV_HEAD + ikona + hlava + '</head>\n<body>\n<header' + telo + '\n' + MOTIV_JS + '</body>\n</html>\n')
 styl = re.search(r'<style>(.*?)</style>', open(TU + '/template.html', encoding='utf-8').read(), re.S).group(1)
 html, cela = stranka('template.html', DATA)
 open(TU + '/nahled.html', 'w', encoding='utf-8').write(html)  # fragment pro náhled v Artifactu

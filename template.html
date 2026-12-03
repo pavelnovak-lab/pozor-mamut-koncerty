@@ -37,6 +37,15 @@ header.band .hero{flex:0 1 640px}
 .podstr a:hover{background:color-mix(in srgb,var(--band-fg) 18%,transparent)}
 .podstr a[aria-current]{background:var(--band-fg);color:var(--band)}
 .podstr a:focus-visible{outline:2px solid var(--band-fg);outline-offset:2px}
+/* přepínač světlého a tmavého motivu (volba v localStorage „mamut-motiv“, společná pro koncerty i trička) */
+.motiv{display:inline-flex;align-items:center;justify-content:center;width:34px;height:31px;padding:0;border:1.5px solid var(--band-fg);border-radius:999px;background:transparent;color:var(--band-fg);cursor:pointer}
+.motiv:hover{background:color-mix(in srgb,var(--band-fg) 18%,transparent)}
+.motiv:focus-visible{outline:2px solid var(--band-fg);outline-offset:2px}
+.motiv svg{width:16px;height:16px;fill:currentColor}
+.motiv .slunce{display:none}
+:root[data-theme="dark"] .motiv .slunce{display:block}:root[data-theme="dark"] .motiv .mesic{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .motiv .slunce{display:block}:root:not([data-theme="light"]) .motiv .mesic{display:none}}
+
 .lede{margin:12px 0 0;max-width:60ch;color:var(--band-fg);opacity:.92}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
 .stat{background:var(--bg);padding:20px 16px 18px}
