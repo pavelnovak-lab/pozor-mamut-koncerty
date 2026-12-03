@@ -95,46 +95,6 @@ def tabulka(radky, nazev_sl, klic_sl, popisky):
     return '\n'.join(out)
 
 
-DISTROKID = os.path.join(TU, 'data', 'distrokid.json')
-SKUPINY = [('YouTube a YouTube Music', 'youtube'), ('Apple (iTunes a Apple Music)', 'itunes|apple'),
-           ('Spotify', 'spotify'), ('Tidal', 'tidal'), ('Facebook', 'facebook|instagram|meta'),
-           ('Amazon', 'amazon'), ('TikTok', 'tiktok')]
-
-
-def vydelky():
-    """Sekce s výdělky podle služeb z ručně opsaného přehledu DistroKidu (data/distrokid.json)."""
-    import re
-    if not os.path.exists(DISTROKID):
-        return []
-    d = json.load(open(DISTROKID, encoding='utf-8'))
-    sum_ = {}
-    for sl, usd in d['sluzby'].items():
-        sk = next((n for n, vz in SKUPINY if re.search(vz, sl, re.I)), sl)
-        sum_[sk] = sum_.get(sk, 0) + usd
-    cel = d.get('celkem') or sum(sum_.values())
-    kc = lambda x: f'{x:.2f}'.replace('.', ',')
-    pr = lambda x: '&lt; 0,1 %' if 0 < x / cel * 100 < 0.05 else f'{x / cel * 100:.1f} %'.replace('.', ',')
-    r = ['<section>', '<h2>Výdělky ze streamování</h2>',
-         '<p class="lead">Kolik vydělala deska <i>Super zvíře</i> na jednotlivých službách za celou dobu. '
-         'Na rozdíl od last.fm jsou v tom všichni posluchači. Výdělek ale není totéž co počet přehrání: '
-         'každá služba platí za přehrání jinak (Tidal a Apple víc, YouTube méně).</p>',
-         '<div class="tbl"><table class="lfm vyd"><thead><tr><th>Služba</th><th class="n">USD</th><th class="n">Podíl</th>'
-         '<th class="g" aria-hidden="true"></th></tr></thead><tbody>']
-    for n, x in sorted(sum_.items(), key=lambda kv: -kv[1]):
-        r.append(f'<tr><td>{html.escape(n)}</td><td class="n">{kc(x)}</td><td class="n">{pr(x)}</td>'
-                 f'<td class="g" aria-hidden="true"><span class="t"><i style="width:{x / cel * 100:.1f}%"></i></span></td></tr>')
-    r.append(f'<tr class="cel"><td><b>Celkem</b></td><td class="n"><b>{kc(cel)}</b></td><td class="n">100 %</td><td class="g"></td></tr>')
-    r.append('</tbody></table></div>')
-    rozdil = round(cel - sum(sum_.values()), 2)
-    pozn = (f' Součet řádků je o {kc(rozdil)} USD menší než celkem, DistroKid zaokrouhluje každou službu zvlášť.' if rozdil else '')
-    s, m, rr = d['stav'][8:10].lstrip('0'), d['stav'][5:7].lstrip('0'), d['stav'][:4]
-    r.append(f'<p>Podle DistroKidu, stav k {s}. {m}. {rr}. YouTube je sečtený ze všech položek YouTube, '
-             f'Apple za iTunes a Apple Music. Služby posílají vyúčtování se zpožděním 2–3 měsíců.{pozn} '
-             'Jak se peníze dělí a co platíme, je na stránce <a href="distribuce.html">Vydávání</a>.</p>')
-    r.append('</section>')
-    return r
-
-
 def sestav():
     d, chyba = data()
     e = html.escape
@@ -145,7 +105,8 @@ def sestav():
         s.setdefault('p', 0); s.setdefault('l', 0)
     sk.sort(key=lambda s: -(s['p'] if maP else s['l']))  # stabilně: při shodě pořadí jako na last.fm
     odkaz = e(d['url'])
-    h = vydelky() + ['<section>', '<h2>Last.fm</h2>',
+    import distrokid
+    h = distrokid.sekce() + ['<section>', '<h2>Last.fm</h2>',
          f'<p><a class="lfmbtn" href="{odkaz}" target="_blank" rel="noopener">Pozor Mamut na last.fm ↗</a></p>',
          '<div class="kpis">'
          f'<div class="kpi"><b>{cislo(d["posluchaci"])}</b><span>posluchačů</span></div>'

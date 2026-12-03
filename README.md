@@ -42,3 +42,7 @@ Nová tabulka ve složce se na stránce objeví sama.
 `poslechy.html` sestavuje `lastfm.py` z `data/lastfm.json`. Last.fm od 1. 12. 2026 chce na API předplatné Pro,
 proto se čísla opisují ručně ze stránky last.fm/music/Pozor+Mamut/+tracks (All time) a z přehledu umělce:
 `posluchaci`, `prehrani` a u písniček `l` (posluchači), případně `p` (přehrání). Pak `python3 make.py`.
+Přehrání a výdělky bere `distrokid.py` z nejnovějšího podrobného výpisu DistroKidu
+(Bank → „See Excruciating Detail“) uloženého jako `~/Dropbox/Kapela/Statistiky/excruciating_details_*.zip`.
+Do repa jde jen souhrn `data/distrokid.json`, surový výpis ne. Nový výpis stačí uložit do té složky,
+noční běh ho sám zpracuje.

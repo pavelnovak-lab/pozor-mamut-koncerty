@@ -141,6 +141,28 @@ a{color:var(--accent)}
 .kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .tbl{margin-bottom:18px}
+/* graf přehrání po čtvrtletích (distrokid.py) */
+:root{--s0:#96222B;--s1:#2F6FB0;--s2:#B37A22;--s3:#7A4FA0;--s4:#A99C97}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s0:#E8606C;--s1:#5B9BE0;--s2:#C99234;--s3:#A67FD0;--s4:#6B5D5F}}
+:root[data-theme="dark"]{--s0:#E8606C;--s1:#5B9BE0;--s2:#C99234;--s3:#A67FD0;--s4:#6B5D5F}
+.s0{background:var(--s0)}.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}
+.qwrap{position:relative;margin:8px 0 0}
+.qmax{font-size:12px;color:var(--muted);border-bottom:1px dashed var(--line);margin-bottom:-1px;font-variant-numeric:tabular-nums}
+.qgraf{display:grid;grid-template-columns:repeat(var(--qn),minmax(0,1fr));gap:clamp(2px,0.6vw,5px);align-items:end;height:200px;border-bottom:2px solid var(--fg)}
+.qcol{height:100%;display:flex;align-items:flex-end;cursor:pointer;outline-offset:2px}
+.qstack{width:100%;display:flex;flex-direction:column-reverse;gap:2px;min-height:2px}
+.qstack i{display:block;min-height:1px}
+.qstack i:last-child{border-radius:3px 3px 0 0}
+.qcol:hover .qstack,.qcol:focus-visible .qstack,.qcol.on .qstack{filter:brightness(1.15)}
+.qroky{display:grid;grid-template-columns:repeat(var(--qn),minmax(0,1fr));gap:clamp(2px,0.6vw,5px);margin-top:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.qroky span{border-left:1px solid var(--line);padding-left:3px}
+.qinfo{min-height:2.6em;font-size:14px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.dk td.g,.dk th.g{width:30%}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.dk td.g,.dk th.g{width:18%}.dk td,.dk th{padding-inline:4px}}
 .vyd td.g,.vyd th.g{width:40%}
 @media (max-width:560px){.vyd td.g,.vyd th.g{width:24%}}
 .vyd tr.cel td{border-top:2px solid var(--line)}
@@ -156,7 +178,7 @@ a{color:var(--accent)}
     <div class="hero">
       <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
       <h1>Poslechy</h1>
-      <p class="lede">Kde lidi Mamuta poslouchají: výdělky ze streamovacích služeb podle DistroKidu a posluchači na last.fm.</p>
+      <p class="lede">Kolik a kde se Mamut poslouchá: přehrání a výdělky ze streamovacích služeb podle výpisu z DistroKidu a posluchači na last.fm.</p>
       <nav class="podstr" aria-label="Stránky"><a href="index.html">Koncerty</a><a href="pisnicky.html">Písničky</a><a href="distribuce.html">Vydávání</a><a href="penize.html">Peníze</a><a href="poslechy.html" aria-current="page">Poslechy</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-merch/">Trička</a></nav>
     </div>
   </div>
@@ -164,19 +186,61 @@ a{color:var(--accent)}
 
 <main class="wrap">
 <section>
-<h2>Výdělky ze streamování</h2>
-<p class="lead">Kolik vydělala deska <i>Super zvíře</i> na jednotlivých službách za celou dobu. Na rozdíl od last.fm jsou v tom všichni posluchači. Výdělek ale není totéž co počet přehrání: každá služba platí za přehrání jinak (Tidal a Apple víc, YouTube méně).</p>
-<div class="tbl"><table class="lfm vyd"><thead><tr><th>Služba</th><th class="n">USD</th><th class="n">Podíl</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
-<tr><td>YouTube a YouTube Music</td><td class="n">10,72</td><td class="n">50,6 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:50.6%"></i></span></td></tr>
-<tr><td>Apple (iTunes a Apple Music)</td><td class="n">5,40</td><td class="n">25,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:25.5%"></i></span></td></tr>
-<tr><td>Spotify</td><td class="n">4,21</td><td class="n">19,9 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:19.9%"></i></span></td></tr>
-<tr><td>Tidal</td><td class="n">0,70</td><td class="n">3,3 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:3.3%"></i></span></td></tr>
-<tr><td>Facebook</td><td class="n">0,09</td><td class="n">0,4 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.4%"></i></span></td></tr>
-<tr><td>Amazon</td><td class="n">0,03</td><td class="n">0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.1%"></i></span></td></tr>
-<tr><td>TikTok</td><td class="n">0,01</td><td class="n">&lt; 0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.0%"></i></span></td></tr>
-<tr class="cel"><td><b>Celkem</b></td><td class="n"><b>21,18</b></td><td class="n">100 %</td><td class="g"></td></tr>
+<h2>Přehrání ze streamovacích služeb</h2>
+<p class="lead">Všechna přehrání desky <i>Super zvíře</i>, za která DistroKid dostal vyúčtování, od července 2021 do října 2026.</p>
+<div class="kpis"><div class="kpi"><b>5 330</b><span>přehrání</span></div><div class="kpi"><b>21,18&nbsp;$</b><span>vyděláno</span></div><div class="kpi"><b>3,14&nbsp;$</b><span>průměrně za 1&nbsp;000 přehrání</span></div><div class="kpi"><b>33</b><span>zemí</span></div></div>
+<h3>Po čtvrtletích</h3>
+<div class="qwrap"><div class="qmax">506</div><div class="qgraf" style="--qn:22" role="img" aria-label="Přehrání po čtvrtletích"><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2021: 390 přehrání · YouTube a YouTube Music 26 · Spotify 359 · Apple Music 1 · Ostatní 4" aria-label="3. čtvrtletí 2021: 390 přehrání · YouTube a YouTube Music 26 · Spotify 359 · Apple Music 1 · Ostatní 4"><div class="qstack" style="height:77.1%"><i class="s0" style="flex:26"></i><i class="s1" style="flex:359"></i><i class="s3" style="flex:1"></i><i class="s4" style="flex:4"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2021: 315 přehrání · YouTube a YouTube Music 24 · Spotify 195 · Facebook a Instagram 50 · Apple Music 33 · Ostatní 13" aria-label="4. čtvrtletí 2021: 315 přehrání · YouTube a YouTube Music 24 · Spotify 195 · Facebook a Instagram 50 · Apple Music 33 · Ostatní 13"><div class="qstack" style="height:62.3%"><i class="s0" style="flex:24"></i><i class="s1" style="flex:195"></i><i class="s2" style="flex:50"></i><i class="s3" style="flex:33"></i><i class="s4" style="flex:13"></i></div></div><div class="qcol" tabindex="0" data-tip="1. čtvrtletí 2022: 213 přehrání · YouTube a YouTube Music 86 · Spotify 109 · Facebook a Instagram 11 · Apple Music 2 · Ostatní 5" aria-label="1. čtvrtletí 2022: 213 přehrání · YouTube a YouTube Music 86 · Spotify 109 · Facebook a Instagram 11 · Apple Music 2 · Ostatní 5"><div class="qstack" style="height:42.1%"><i class="s0" style="flex:86"></i><i class="s1" style="flex:109"></i><i class="s2" style="flex:11"></i><i class="s3" style="flex:2"></i><i class="s4" style="flex:5"></i></div></div><div class="qcol" tabindex="0" data-tip="2. čtvrtletí 2022: 479 přehrání · YouTube a YouTube Music 251 · Spotify 217 · Apple Music 4 · Ostatní 7" aria-label="2. čtvrtletí 2022: 479 přehrání · YouTube a YouTube Music 251 · Spotify 217 · Apple Music 4 · Ostatní 7"><div class="qstack" style="height:94.7%"><i class="s0" style="flex:251"></i><i class="s1" style="flex:217"></i><i class="s3" style="flex:4"></i><i class="s4" style="flex:7"></i></div></div><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2022: 506 přehrání · YouTube a YouTube Music 167 · Spotify 85 · Facebook a Instagram 246 · Apple Music 7 · Ostatní 1" aria-label="3. čtvrtletí 2022: 506 přehrání · YouTube a YouTube Music 167 · Spotify 85 · Facebook a Instagram 246 · Apple Music 7 · Ostatní 1"><div class="qstack" style="height:100.0%"><i class="s0" style="flex:167"></i><i class="s1" style="flex:85"></i><i class="s2" style="flex:246"></i><i class="s3" style="flex:7"></i><i class="s4" style="flex:1"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2022: 223 přehrání · YouTube a YouTube Music 82 · Spotify 120 · Facebook a Instagram 10 · Apple Music 2 · Ostatní 9" aria-label="4. čtvrtletí 2022: 223 přehrání · YouTube a YouTube Music 82 · Spotify 120 · Facebook a Instagram 10 · Apple Music 2 · Ostatní 9"><div class="qstack" style="height:44.1%"><i class="s0" style="flex:82"></i><i class="s1" style="flex:120"></i><i class="s2" style="flex:10"></i><i class="s3" style="flex:2"></i><i class="s4" style="flex:9"></i></div></div><div class="qcol" tabindex="0" data-tip="1. čtvrtletí 2023: 298 přehrání · YouTube a YouTube Music 72 · Spotify 211 · Facebook a Instagram 4 · Apple Music 1 · Ostatní 10" aria-label="1. čtvrtletí 2023: 298 přehrání · YouTube a YouTube Music 72 · Spotify 211 · Facebook a Instagram 4 · Apple Music 1 · Ostatní 10"><div class="qstack" style="height:58.9%"><i class="s0" style="flex:72"></i><i class="s1" style="flex:211"></i><i class="s2" style="flex:4"></i><i class="s3" style="flex:1"></i><i class="s4" style="flex:10"></i></div></div><div class="qcol" tabindex="0" data-tip="2. čtvrtletí 2023: 244 přehrání · YouTube a YouTube Music 82 · Spotify 148 · Facebook a Instagram 6 · Apple Music 1 · Ostatní 7" aria-label="2. čtvrtletí 2023: 244 přehrání · YouTube a YouTube Music 82 · Spotify 148 · Facebook a Instagram 6 · Apple Music 1 · Ostatní 7"><div class="qstack" style="height:48.2%"><i class="s0" style="flex:82"></i><i class="s1" style="flex:148"></i><i class="s2" style="flex:6"></i><i class="s3" style="flex:1"></i><i class="s4" style="flex:7"></i></div></div><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2023: 278 přehrání · YouTube a YouTube Music 66 · Spotify 200 · Facebook a Instagram 6 · Ostatní 6" aria-label="3. čtvrtletí 2023: 278 přehrání · YouTube a YouTube Music 66 · Spotify 200 · Facebook a Instagram 6 · Ostatní 6"><div class="qstack" style="height:54.9%"><i class="s0" style="flex:66"></i><i class="s1" style="flex:200"></i><i class="s2" style="flex:6"></i><i class="s4" style="flex:6"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2023: 452 přehrání · YouTube a YouTube Music 43 · Spotify 389 · Facebook a Instagram 3 · Apple Music 11 · Ostatní 6" aria-label="4. čtvrtletí 2023: 452 přehrání · YouTube a YouTube Music 43 · Spotify 389 · Facebook a Instagram 3 · Apple Music 11 · Ostatní 6"><div class="qstack" style="height:89.3%"><i class="s0" style="flex:43"></i><i class="s1" style="flex:389"></i><i class="s2" style="flex:3"></i><i class="s3" style="flex:11"></i><i class="s4" style="flex:6"></i></div></div><div class="qcol" tabindex="0" data-tip="1. čtvrtletí 2024: 327 přehrání · YouTube a YouTube Music 44 · Spotify 273 · Facebook a Instagram 2 · Apple Music 3 · Ostatní 5" aria-label="1. čtvrtletí 2024: 327 přehrání · YouTube a YouTube Music 44 · Spotify 273 · Facebook a Instagram 2 · Apple Music 3 · Ostatní 5"><div class="qstack" style="height:64.6%"><i class="s0" style="flex:44"></i><i class="s1" style="flex:273"></i><i class="s2" style="flex:2"></i><i class="s3" style="flex:3"></i><i class="s4" style="flex:5"></i></div></div><div class="qcol" tabindex="0" data-tip="2. čtvrtletí 2024: 95 přehrání · YouTube a YouTube Music 77 · Facebook a Instagram 10 · Apple Music 5 · Ostatní 3" aria-label="2. čtvrtletí 2024: 95 přehrání · YouTube a YouTube Music 77 · Facebook a Instagram 10 · Apple Music 5 · Ostatní 3"><div class="qstack" style="height:18.8%"><i class="s0" style="flex:77"></i><i class="s2" style="flex:10"></i><i class="s3" style="flex:5"></i><i class="s4" style="flex:3"></i></div></div><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2024: 114 přehrání · YouTube a YouTube Music 43 · Facebook a Instagram 61 · Apple Music 8 · Ostatní 2" aria-label="3. čtvrtletí 2024: 114 přehrání · YouTube a YouTube Music 43 · Facebook a Instagram 61 · Apple Music 8 · Ostatní 2"><div class="qstack" style="height:22.5%"><i class="s0" style="flex:43"></i><i class="s2" style="flex:61"></i><i class="s3" style="flex:8"></i><i class="s4" style="flex:2"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2024: 269 přehrání · YouTube a YouTube Music 173 · Facebook a Instagram 58 · Apple Music 2 · Ostatní 36" aria-label="4. čtvrtletí 2024: 269 přehrání · YouTube a YouTube Music 173 · Facebook a Instagram 58 · Apple Music 2 · Ostatní 36"><div class="qstack" style="height:53.2%"><i class="s0" style="flex:173"></i><i class="s2" style="flex:58"></i><i class="s3" style="flex:2"></i><i class="s4" style="flex:36"></i></div></div><div class="qcol" tabindex="0" data-tip="1. čtvrtletí 2025: 236 přehrání · YouTube a YouTube Music 194 · Facebook a Instagram 23 · Apple Music 10 · Ostatní 9" aria-label="1. čtvrtletí 2025: 236 přehrání · YouTube a YouTube Music 194 · Facebook a Instagram 23 · Apple Music 10 · Ostatní 9"><div class="qstack" style="height:46.6%"><i class="s0" style="flex:194"></i><i class="s2" style="flex:23"></i><i class="s3" style="flex:10"></i><i class="s4" style="flex:9"></i></div></div><div class="qcol" tabindex="0" data-tip="2. čtvrtletí 2025: 173 přehrání · YouTube a YouTube Music 111 · Facebook a Instagram 29 · Apple Music 23 · Ostatní 10" aria-label="2. čtvrtletí 2025: 173 přehrání · YouTube a YouTube Music 111 · Facebook a Instagram 29 · Apple Music 23 · Ostatní 10"><div class="qstack" style="height:34.2%"><i class="s0" style="flex:111"></i><i class="s2" style="flex:29"></i><i class="s3" style="flex:23"></i><i class="s4" style="flex:10"></i></div></div><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2025: 125 přehrání · YouTube a YouTube Music 93 · Facebook a Instagram 26 · Apple Music 4 · Ostatní 2" aria-label="3. čtvrtletí 2025: 125 přehrání · YouTube a YouTube Music 93 · Facebook a Instagram 26 · Apple Music 4 · Ostatní 2"><div class="qstack" style="height:24.7%"><i class="s0" style="flex:93"></i><i class="s2" style="flex:26"></i><i class="s3" style="flex:4"></i><i class="s4" style="flex:2"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2025: 157 přehrání · YouTube a YouTube Music 92 · Facebook a Instagram 37 · Apple Music 10 · Ostatní 18" aria-label="4. čtvrtletí 2025: 157 přehrání · YouTube a YouTube Music 92 · Facebook a Instagram 37 · Apple Music 10 · Ostatní 18"><div class="qstack" style="height:31.0%"><i class="s0" style="flex:92"></i><i class="s2" style="flex:37"></i><i class="s3" style="flex:10"></i><i class="s4" style="flex:18"></i></div></div><div class="qcol" tabindex="0" data-tip="1. čtvrtletí 2026: 113 přehrání · YouTube a YouTube Music 42 · Facebook a Instagram 57 · Apple Music 3 · Ostatní 11" aria-label="1. čtvrtletí 2026: 113 přehrání · YouTube a YouTube Music 42 · Facebook a Instagram 57 · Apple Music 3 · Ostatní 11"><div class="qstack" style="height:22.3%"><i class="s0" style="flex:42"></i><i class="s2" style="flex:57"></i><i class="s3" style="flex:3"></i><i class="s4" style="flex:11"></i></div></div><div class="qcol" tabindex="0" data-tip="2. čtvrtletí 2026: 196 přehrání · YouTube a YouTube Music 167 · Facebook a Instagram 16 · Apple Music 7 · Ostatní 6" aria-label="2. čtvrtletí 2026: 196 přehrání · YouTube a YouTube Music 167 · Facebook a Instagram 16 · Apple Music 7 · Ostatní 6"><div class="qstack" style="height:38.7%"><i class="s0" style="flex:167"></i><i class="s2" style="flex:16"></i><i class="s3" style="flex:7"></i><i class="s4" style="flex:6"></i></div></div><div class="qcol" tabindex="0" data-tip="3. čtvrtletí 2026: 67 přehrání · YouTube a YouTube Music 56 · Facebook a Instagram 9 · Apple Music 2" aria-label="3. čtvrtletí 2026: 67 přehrání · YouTube a YouTube Music 56 · Facebook a Instagram 9 · Apple Music 2"><div class="qstack" style="height:13.2%"><i class="s0" style="flex:56"></i><i class="s2" style="flex:9"></i><i class="s3" style="flex:2"></i></div></div><div class="qcol" tabindex="0" data-tip="4. čtvrtletí 2026 (zatím jen do: říjen): 60 přehrání · YouTube a YouTube Music 58 · Apple Music 2" aria-label="4. čtvrtletí 2026 (zatím jen do: říjen): 60 přehrání · YouTube a YouTube Music 58 · Apple Music 2"><div class="qstack" style="height:11.9%"><i class="s0" style="flex:58"></i><i class="s3" style="flex:2"></i></div></div></div><div class="qroky" style="--qn:22" aria-hidden="true"><span style="grid-column:span 2">2021</span><span style="grid-column:span 4">2022</span><span style="grid-column:span 4">2023</span><span style="grid-column:span 4">2024</span><span style="grid-column:span 4">2025</span><span style="grid-column:span 4">2026</span></div></div><p class="qinfo" id="qinfo" aria-live="polite">Najeď nebo ťukni na sloupec.</p><div class="key qkey"><span><i class="s0"></i>YouTube a YouTube Music</span><span><i class="s1"></i>Spotify</span><span><i class="s2"></i>Facebook a Instagram</span><span><i class="s3"></i>Apple Music</span><span><i class="s4"></i>Ostatní</span></div>
+</section>
+<section>
+<h2>Podle služeb</h2>
+<p class="lead">Nejvíc se Mamut poslouchá na Spotify, nejvíc ale vydělá YouTube: každá služba platí za přehrání jinak. Sloupec „za 1 000“ je výdělek za tisíc přehrání (u služeb s méně než 50 přehráními nemá smysl).</p>
+<div class="tbl"><table class="lfm dk"><thead><tr><th>Služba</th><th class="n">Přehrání</th><th class="g" aria-hidden="true"></th><th class="n">USD</th><th class="n">za 1&nbsp;000</th></tr></thead><tbody>
+<tr><td>Spotify</td><td class="n">2 306</td><td class="g" aria-hidden="true"><span class="t"><i style="width:100.0%"></i></span></td><td class="n">4,21</td><td class="n">1,83</td></tr>
+<tr><td>YouTube a YouTube Music</td><td class="n">2 049</td><td class="g" aria-hidden="true"><span class="t"><i style="width:88.9%"></i></span></td><td class="n">10,72</td><td class="n">5,23</td></tr>
+<tr><td>Facebook a Instagram</td><td class="n">664</td><td class="g" aria-hidden="true"><span class="t"><i style="width:28.8%"></i></span></td><td class="n">0,09</td><td class="n">0,13</td></tr>
+<tr><td>Apple Music</td><td class="n">141</td><td class="g" aria-hidden="true"><span class="t"><i style="width:6.1%"></i></span></td><td class="n">0,62</td><td class="n">4,43</td></tr>
+<tr><td>Tidal</td><td class="n">96</td><td class="g" aria-hidden="true"><span class="t"><i style="width:4.2%"></i></span></td><td class="n">0,70</td><td class="n">7,34</td></tr>
+<tr><td>Čínské služby (Tencent, NetEase)</td><td class="n">31</td><td class="g" aria-hidden="true"><span class="t"><i style="width:1.3%"></i></span></td><td class="n">0,00</td><td class="n">–</td></tr>
+<tr><td>TikTok</td><td class="n">15</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.7%"></i></span></td><td class="n">0,01</td><td class="n">–</td></tr>
+<tr><td>Amazon Music</td><td class="n">8</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.3%"></i></span></td><td class="n">0,03</td><td class="n">–</td></tr>
+<tr><td>Ostatní</td><td class="n">19</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.8%"></i></span></td><td class="n">0,01</td><td class="n">–</td></tr>
+<tr><td>iTunes (koupě)</td><td class="n">2 ks</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.1%"></i></span></td><td class="n">4,78</td><td class="n">–</td></tr>
 </tbody></table></div>
-<p>Podle DistroKidu, stav k 3. 12. 2026. YouTube je sečtený ze všech položek YouTube, Apple za iTunes a Apple Music. Služby posílají vyúčtování se zpožděním 2–3 měsíců. Součet řádků je o 0,02 USD menší než celkem, DistroKid zaokrouhluje každou službu zvlášť. Jak se peníze dělí a co platíme, je na stránce <a href="distribuce.html">Vydávání</a>.</p>
+<p>Celou desku si na iTunes někdo koupil v červenci 2023 za 4,44 $, víc než všech 2 306 přehrání na Spotify dohromady (4,21 $).</p>
+</section>
+<section>
+<h2>Písničky</h2>
+<p class="lead">Přehrání ve všech službách dohromady.</p>
+<div class="tbl"><table class="lfm dk"><thead><tr><th class="n">#</th><th>Písnička</th><th class="n">Přehrání</th><th class="g" aria-hidden="true"></th><th class="n">USD</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Soustružnice</td><td class="n">966</td><td class="g" aria-hidden="true"><span class="t"><i style="width:100.0%"></i></span></td><td class="n">2,18</td></tr>
+<tr><td class="n">2</td><td>Mamut</td><td class="n">836</td><td class="g" aria-hidden="true"><span class="t"><i style="width:86.5%"></i></span></td><td class="n">2,99</td></tr>
+<tr><td class="n">3</td><td>Nestůj a pojď</td><td class="n">606</td><td class="g" aria-hidden="true"><span class="t"><i style="width:62.7%"></i></span></td><td class="n">1,07</td></tr>
+<tr><td class="n">4</td><td>Holka jako uragán</td><td class="n">463</td><td class="g" aria-hidden="true"><span class="t"><i style="width:47.9%"></i></span></td><td class="n">1,76</td></tr>
+<tr><td class="n">5</td><td>Jeden svět</td><td class="n">412</td><td class="g" aria-hidden="true"><span class="t"><i style="width:42.7%"></i></span></td><td class="n">1,29</td></tr>
+<tr><td class="n">6</td><td>Skokaní</td><td class="n">389</td><td class="g" aria-hidden="true"><span class="t"><i style="width:40.3%"></i></span></td><td class="n">1,58</td></tr>
+<tr><td class="n">7</td><td>Jaro</td><td class="n">342</td><td class="g" aria-hidden="true"><span class="t"><i style="width:35.4%"></i></span></td><td class="n">1,23</td></tr>
+<tr><td class="n">8</td><td>Pozitivní myšlení</td><td class="n">288</td><td class="g" aria-hidden="true"><span class="t"><i style="width:29.8%"></i></span></td><td class="n">0,97</td></tr>
+<tr><td class="n">9</td><td>Noční vlak</td><td class="n">241</td><td class="g" aria-hidden="true"><span class="t"><i style="width:24.9%"></i></span></td><td class="n">0,78</td></tr>
+<tr><td class="n">10</td><td>Gambler</td><td class="n">206</td><td class="g" aria-hidden="true"><span class="t"><i style="width:21.3%"></i></span></td><td class="n">0,70</td></tr>
+<tr><td class="n">11</td><td>Titáni v Tartaru</td><td class="n">203</td><td class="g" aria-hidden="true"><span class="t"><i style="width:21.0%"></i></span></td><td class="n">0,90</td></tr>
+<tr><td class="n">12</td><td>Sluneční reggae</td><td class="n">199</td><td class="g" aria-hidden="true"><span class="t"><i style="width:20.6%"></i></span></td><td class="n">0,72</td></tr>
+<tr><td class="n">13</td><td>Otrávená</td><td class="n">179</td><td class="g" aria-hidden="true"><span class="t"><i style="width:18.5%"></i></span></td><td class="n">0,57</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Odkud jsou posluchači</h2>
+<div class="tbl"><table class="lfm dk"><thead><tr><th>Země</th><th class="n">Přehrání</th><th class="n">Podíl</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
+<tr><td>Česko</td><td class="n">4 477</td><td class="n">84,0 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:84.0%"></i></span></td></tr>
+<tr><td>USA</td><td class="n">160</td><td class="n">3,0 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:3.0%"></i></span></td></tr>
+<tr><td>Slovensko</td><td class="n">26</td><td class="n">0,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.5%"></i></span></td></tr>
+<tr><td>Čína</td><td class="n">24</td><td class="n">0,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.5%"></i></span></td></tr>
+<tr><td>Rusko</td><td class="n">13</td><td class="n">0,2 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.2%"></i></span></td></tr>
+<tr><td>Německo</td><td class="n">11</td><td class="n">0,2 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.2%"></i></span></td></tr>
+<tr><td>dalších 27 zemí</td><td class="n">60</td><td class="n">1,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:1.1%"></i></span></td></tr>
+<tr><td>neurčeno (služba zemi neuvádí)</td><td class="n">559</td><td class="n">10,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:10.5%"></i></span></td></tr>
+</tbody></table></div>
+<p class="sub">Podle podrobného výpisu z DistroKidu (Bank → „See Excruciating Detail“), vyúčtování do 27. 11. 2026. Služby posílají vyúčtování se zpožděním 2–3 měsíců, poslední měsíce proto ještě přibudou.</p>
 </section>
 <section>
 <h2>Last.fm</h2>
@@ -203,9 +267,17 @@ a{color:var(--accent)}
 </section>
 </main>
 <footer><div class="wrap">
-  Data z DistroKidu a z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a>, opsaná ručně, last.fm 2026-12-03.
+  Přehrání z podrobného výpisu DistroKidu, posluchači z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a> (opsáno 2026-12-03).
   Web kapely: <a href="https://pozormamut.cz/" target="_blank" rel="noopener">pozormamut.cz</a>.
 </div></footer>
+<script>
+(()=>{const info=document.getElementById("qinfo");if(!info)return;
+ const cols=[...document.querySelectorAll(".qcol")];
+ const ukaz=c=>{cols.forEach(x=>x.classList.toggle("on",x===c));info.textContent=c.dataset.tip};
+ cols.forEach(c=>{c.addEventListener("mouseenter",()=>ukaz(c));c.addEventListener("focus",()=>ukaz(c));c.addEventListener("click",()=>ukaz(c))});
+ if(cols.length)ukaz(cols.reduce((a,b)=>b.querySelector(".qstack").style.height.replace("%","")*1>a.querySelector(".qstack").style.height.replace("%","")*1?b:a));
+})();
+</script>
 
 </body>
 </html>

@@ -1,17 +1,289 @@
 {
- "stav": "2026-12-03",
- "celkem": 21.18,
- "zdroj": "DistroKid, Bank → Streamovací služby, podle služby (opsáno ručně)",
+ "prehrani": 5330,
+ "usd": 21.18,
  "sluzby": {
-  "YouTube (Red)": 7.67,
-  "iTunes": 4.78,
-  "Spotify": 4.21,
-  "YouTube (Reklamy)": 3.05,
-  "Tidal": 0.7,
-  "Apple Music": 0.62,
-  "Facebook": 0.09,
-  "Amazon Unlimited (Streamování)": 0.02,
-  "TikTok": 0.01,
-  "Amazon Prime (Streamování)": 0.01
- }
+  "YouTube a YouTube Music": [
+   2049,
+   10.7209
+  ],
+  "Apple Music": [
+   141,
+   0.6241
+  ],
+  "Facebook a Instagram": [
+   664,
+   0.0864
+  ],
+  "Tidal": [
+   96,
+   0.7044
+  ],
+  "TikTok": [
+   15,
+   0.0136
+  ],
+  "Čínské služby (Tencent, NetEase)": [
+   31,
+   0.0024
+  ],
+  "Ostatní": [
+   19,
+   0.0062
+  ],
+  "Amazon Music": [
+   8,
+   0.0266
+  ],
+  "Spotify": [
+   2306,
+   4.2142
+  ],
+  "iTunes (koupě)": [
+   2,
+   4.7818
+  ]
+ },
+ "pisnicky": {
+  "Otrávená": [
+   179,
+   0.5685
+  ],
+  "Nestůj a pojď": [
+   606,
+   1.0669
+  ],
+  "Pozitivní myšlení": [
+   288,
+   0.9739
+  ],
+  "Soustružnice": [
+   966,
+   2.1757
+  ],
+  "Skokaní": [
+   389,
+   1.5826
+  ],
+  "Holka jako uragán": [
+   463,
+   1.7616
+  ],
+  "Jaro": [
+   342,
+   1.2338
+  ],
+  "Mamut": [
+   836,
+   2.9936
+  ],
+  "Jeden svět": [
+   412,
+   1.2889
+  ],
+  "Titáni v Tartaru": [
+   203,
+   0.896
+  ],
+  "Gambler": [
+   206,
+   0.7001
+  ],
+  "Noční vlak": [
+   241,
+   0.7805
+  ],
+  "Sluneční reggae": [
+   199,
+   0.7186
+  ]
+ },
+ "zeme": {
+  "CZ": 4477,
+  "SK": 26,
+  "HU": 7,
+  "OU": 558,
+  "AT": 1,
+  "UA": 5,
+  "DE": 11,
+  "US": 160,
+  "EC": 2,
+  "CN": 24,
+  "RO": 1,
+  "IN": 8,
+  "RS": 1,
+  "ES": 8,
+  "IT": 2,
+  "MX": 4,
+  "NG": 1,
+  "JP": 4,
+  "CO": 1,
+  "CA": 2,
+  "OT": 1,
+  "PL": 1,
+  "AR": 1,
+  "MY": 1,
+  "TH": 1,
+  "EG": 1,
+  "GT": 1,
+  "BR": 2,
+  "RU": 13,
+  "SE": 1,
+  "HR": 0,
+  "NL": 1,
+  "CM": 1,
+  "KE": 1,
+  "CL": 1
+ },
+ "ctvrtleti": {
+  "2021-Q3": {
+   "Ostatní": 4,
+   "Apple Music": 1,
+   "Spotify": 359,
+   "YouTube a YouTube Music": 26
+  },
+  "2021-Q4": {
+   "Facebook a Instagram": 50,
+   "Ostatní": 13,
+   "Spotify": 195,
+   "YouTube a YouTube Music": 24,
+   "Apple Music": 33
+  },
+  "2022-Q1": {
+   "Ostatní": 5,
+   "Facebook a Instagram": 11,
+   "YouTube a YouTube Music": 86,
+   "Spotify": 109,
+   "Apple Music": 2
+  },
+  "2022-Q2": {
+   "Ostatní": 7,
+   "Facebook a Instagram": 0,
+   "YouTube a YouTube Music": 251,
+   "Spotify": 217,
+   "Apple Music": 4
+  },
+  "2022-Q3": {
+   "Ostatní": 1,
+   "Facebook a Instagram": 246,
+   "Spotify": 85,
+   "Apple Music": 7,
+   "YouTube a YouTube Music": 167
+  },
+  "2022-Q4": {
+   "Ostatní": 9,
+   "Facebook a Instagram": 10,
+   "YouTube a YouTube Music": 82,
+   "Spotify": 120,
+   "Apple Music": 2
+  },
+  "2023-Q1": {
+   "Ostatní": 10,
+   "Facebook a Instagram": 4,
+   "Spotify": 211,
+   "YouTube a YouTube Music": 72,
+   "Apple Music": 1
+  },
+  "2023-Q2": {
+   "Ostatní": 7,
+   "Facebook a Instagram": 6,
+   "Apple Music": 1,
+   "Spotify": 148,
+   "YouTube a YouTube Music": 82
+  },
+  "2023-Q3": {
+   "Ostatní": 6,
+   "Spotify": 200,
+   "Facebook a Instagram": 6,
+   "YouTube a YouTube Music": 66
+  },
+  "2023-Q4": {
+   "Ostatní": 6,
+   "Spotify": 389,
+   "Facebook a Instagram": 3,
+   "YouTube a YouTube Music": 43,
+   "Apple Music": 11
+  },
+  "2024-Q1": {
+   "Ostatní": 5,
+   "Spotify": 273,
+   "YouTube a YouTube Music": 44,
+   "Facebook a Instagram": 2,
+   "Apple Music": 3
+  },
+  "2024-Q2": {
+   "Ostatní": 3,
+   "Apple Music": 5,
+   "Facebook a Instagram": 10,
+   "YouTube a YouTube Music": 77
+  },
+  "2024-Q3": {
+   "Ostatní": 2,
+   "Facebook a Instagram": 61,
+   "YouTube a YouTube Music": 43,
+   "Apple Music": 8
+  },
+  "2024-Q4": {
+   "Ostatní": 36,
+   "Facebook a Instagram": 58,
+   "YouTube a YouTube Music": 173,
+   "Apple Music": 2
+  },
+  "2025-Q1": {
+   "Facebook a Instagram": 23,
+   "Ostatní": 9,
+   "YouTube a YouTube Music": 194,
+   "Apple Music": 10
+  },
+  "2025-Q2": {
+   "Facebook a Instagram": 29,
+   "YouTube a YouTube Music": 111,
+   "Apple Music": 23,
+   "Ostatní": 10
+  },
+  "2025-Q3": {
+   "Ostatní": 2,
+   "Facebook a Instagram": 26,
+   "Apple Music": 4,
+   "YouTube a YouTube Music": 93
+  },
+  "2025-Q4": {
+   "Facebook a Instagram": 37,
+   "Ostatní": 18,
+   "YouTube a YouTube Music": 92,
+   "Apple Music": 10
+  },
+  "2026-Q1": {
+   "Facebook a Instagram": 57,
+   "Ostatní": 11,
+   "YouTube a YouTube Music": 42,
+   "Apple Music": 3
+  },
+  "2026-Q2": {
+   "Facebook a Instagram": 16,
+   "Ostatní": 6,
+   "YouTube a YouTube Music": 167,
+   "Apple Music": 7
+  },
+  "2026-Q3": {
+   "YouTube a YouTube Music": 56,
+   "Facebook a Instagram": 9,
+   "Apple Music": 2
+  },
+  "2026-Q4": {
+   "YouTube a YouTube Music": 58,
+   "Apple Music": 2
+  }
+ },
+ "koupe_alba": [
+  {
+   "mesic": "2023-07",
+   "obchod": "iTunes",
+   "titul": "Super zvíře",
+   "usd": 4.44
+  }
+ ],
+ "od": "2021-07",
+ "do": "2026-10",
+ "vypis": "2026-11-27",
+ "soubor": "excruciating_details_2026-12-14 142922.zip"
 }

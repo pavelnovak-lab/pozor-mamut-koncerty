@@ -15,6 +15,28 @@ __STYLE__
 .kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .tbl{margin-bottom:18px}
+/* graf přehrání po čtvrtletích (distrokid.py) */
+:root{--s0:#96222B;--s1:#2F6FB0;--s2:#B37A22;--s3:#7A4FA0;--s4:#A99C97}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s0:#E8606C;--s1:#5B9BE0;--s2:#C99234;--s3:#A67FD0;--s4:#6B5D5F}}
+:root[data-theme="dark"]{--s0:#E8606C;--s1:#5B9BE0;--s2:#C99234;--s3:#A67FD0;--s4:#6B5D5F}
+.s0{background:var(--s0)}.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}
+.qwrap{position:relative;margin:8px 0 0}
+.qmax{font-size:12px;color:var(--muted);border-bottom:1px dashed var(--line);margin-bottom:-1px;font-variant-numeric:tabular-nums}
+.qgraf{display:grid;grid-template-columns:repeat(var(--qn),minmax(0,1fr));gap:clamp(2px,0.6vw,5px);align-items:end;height:200px;border-bottom:2px solid var(--fg)}
+.qcol{height:100%;display:flex;align-items:flex-end;cursor:pointer;outline-offset:2px}
+.qstack{width:100%;display:flex;flex-direction:column-reverse;gap:2px;min-height:2px}
+.qstack i{display:block;min-height:1px}
+.qstack i:last-child{border-radius:3px 3px 0 0}
+.qcol:hover .qstack,.qcol:focus-visible .qstack,.qcol.on .qstack{filter:brightness(1.15)}
+.qroky{display:grid;grid-template-columns:repeat(var(--qn),minmax(0,1fr));gap:clamp(2px,0.6vw,5px);margin-top:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.qroky span{border-left:1px solid var(--line);padding-left:3px}
+.qinfo{min-height:2.6em;font-size:14px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.dk td.g,.dk th.g{width:30%}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.dk td.g,.dk th.g{width:18%}.dk td,.dk th{padding-inline:4px}}
 .vyd td.g,.vyd th.g{width:40%}
 @media (max-width:560px){.vyd td.g,.vyd th.g{width:24%}}
 .vyd tr.cel td{border-top:2px solid var(--line)}
@@ -28,7 +50,7 @@ __STYLE__
     <div class="hero">
       <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
       <h1>Poslechy</h1>
-      <p class="lede">Kde lidi Mamuta poslouchají: výdělky ze streamovacích služeb podle DistroKidu a posluchači na last.fm.</p>
+      <p class="lede">Kolik a kde se Mamut poslouchá: přehrání a výdělky ze streamovacích služeb podle výpisu z DistroKidu a posluchači na last.fm.</p>
       __NAV__
     </div>
   </div>
@@ -38,6 +60,14 @@ __STYLE__
 __POSLECHY__
 </main>
 <footer><div class="wrap">
-  Data z DistroKidu a z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a>, opsaná ručně, last.fm __AKT__.
+  Přehrání z podrobného výpisu DistroKidu, posluchači z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a> (opsáno __AKT__).
   Web kapely: <a href="https://pozormamut.cz/" target="_blank" rel="noopener">pozormamut.cz</a>.
 </div></footer>
+<script>
+(()=>{const info=document.getElementById("qinfo");if(!info)return;
+ const cols=[...document.querySelectorAll(".qcol")];
+ const ukaz=c=>{cols.forEach(x=>x.classList.toggle("on",x===c));info.textContent=c.dataset.tip};
+ cols.forEach(c=>{c.addEventListener("mouseenter",()=>ukaz(c));c.addEventListener("focus",()=>ukaz(c));c.addEventListener("click",()=>ukaz(c))});
+ if(cols.length)ukaz(cols.reduce((a,b)=>b.querySelector(".qstack").style.height.replace("%","")*1>a.querySelector(".qstack").style.height.replace("%","")*1?b:a));
+})();
+</script>
