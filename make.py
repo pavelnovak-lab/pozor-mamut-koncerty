@@ -379,9 +379,12 @@ obrys = json.load(open(TU + '/data/cz_obrys.json'))
 logo = open(LOGO, encoding='utf-8').read()
 ikona = '<link rel="icon" href="data:image/webp;base64,' + base64.b64encode(open(TU + '/data/logo.webp', 'rb').read()).decode() + '">\n'
 STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distribuce.html', 'Vydávání'),
-           ('penize.html', 'Peníze'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+           ('penize.html', 'Peníze'), ('poslechy.html', 'Poslechy'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+import lastfm
+if not (lastfm.klic() or os.path.exists(lastfm.SNIMEK)):  # Poslechy v menu, až budou data z last.fm
+    STRANKY = [s for s in STRANKY if s[0] != 'poslechy.html']
 def nav(sablona):
-    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html'}[sablona]
+    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
         f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + '</nav>')
 def stranka(sablona, data):
@@ -404,6 +407,13 @@ try:
         .replace('__PENIZE__', penize.sestav(ROOT)).replace('__AKT__', DATA['aktualizace']))
 except Exception as ex:
     print('penize.html se nepodařilo sestavit:', ex)
+# lastfm: poslechovost z last.fm; bez klíče a bez snímku stránku vynechá
+try:
+    obsah, kdy = lastfm.sestav()
+    open(TU + '/poslechy.html', 'w', encoding='utf-8').write(stranka('template-poslechy.html', {})[1]
+        .replace('__POSLECHY__', obsah).replace('__AKT__', kdy))
+except Exception as ex:
+    print('poslechy.html se nepodařilo sestavit:', ex)
 print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, km {cesty.get("km")}; pisnicky.html: {len(katalog_web)} písniček')
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
