@@ -141,6 +141,9 @@ a{color:var(--accent)}
 .kpi b{display:block;font:400 30px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
 .kpi span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .tbl{margin-bottom:18px}
+.vyd td.g,.vyd th.g{width:40%}
+@media (max-width:560px){.vyd td.g,.vyd th.g{width:24%}}
+.vyd tr.cel td{border-top:2px solid var(--line)}
 .lfmbtn{display:inline-block;margin-bottom:12px;padding:8px 16px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);font-weight:600;text-decoration:none}
 .lfmbtn:hover{background:var(--accent);color:var(--bg)}
 </style>
@@ -153,7 +156,7 @@ a{color:var(--accent)}
     <div class="hero">
       <p class="eyebrow">Pozor Mamut · punk Jihlava</p>
       <h1>Poslechy</h1>
-      <p class="lede">Kolik lidí Mamuta poslouchá podle last.fm. Opisujeme je ručně z last.fm.</p>
+      <p class="lede">Kde lidi Mamuta poslouchají: výdělky ze streamovacích služeb podle DistroKidu a posluchači na last.fm.</p>
       <nav class="podstr" aria-label="Stránky"><a href="index.html">Koncerty</a><a href="pisnicky.html">Písničky</a><a href="distribuce.html">Vydávání</a><a href="penize.html">Peníze</a><a href="poslechy.html" aria-current="page">Poslechy</a><a href="https://pavelnovak-lab.github.io/pozor-mamut-merch/">Trička</a></nav>
     </div>
   </div>
@@ -161,13 +164,28 @@ a{color:var(--accent)}
 
 <main class="wrap">
 <section>
+<h2>Výdělky ze streamování</h2>
+<p class="lead">Kolik vydělala deska <i>Super zvíře</i> na jednotlivých službách za celou dobu. Na rozdíl od last.fm jsou v tom všichni posluchači. Výdělek ale není totéž co počet přehrání: každá služba platí za přehrání jinak (Tidal a Apple víc, YouTube méně).</p>
+<div class="tbl"><table class="lfm vyd"><thead><tr><th>Služba</th><th class="n">USD</th><th class="n">Podíl</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
+<tr><td>YouTube a YouTube Music</td><td class="n">10,72</td><td class="n">50,6 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:50.6%"></i></span></td></tr>
+<tr><td>Apple (iTunes a Apple Music)</td><td class="n">5,40</td><td class="n">25,5 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:25.5%"></i></span></td></tr>
+<tr><td>Spotify</td><td class="n">4,21</td><td class="n">19,9 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:19.9%"></i></span></td></tr>
+<tr><td>Tidal</td><td class="n">0,70</td><td class="n">3,3 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:3.3%"></i></span></td></tr>
+<tr><td>Facebook</td><td class="n">0,09</td><td class="n">0,4 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.4%"></i></span></td></tr>
+<tr><td>Amazon</td><td class="n">0,03</td><td class="n">0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.1%"></i></span></td></tr>
+<tr><td>TikTok</td><td class="n">0,01</td><td class="n">&lt; 0,1 %</td><td class="g" aria-hidden="true"><span class="t"><i style="width:0.0%"></i></span></td></tr>
+<tr class="cel"><td><b>Celkem</b></td><td class="n"><b>21,18</b></td><td class="n">100 %</td><td class="g"></td></tr>
+</tbody></table></div>
+<p>Podle DistroKidu, stav k 3. 12. 2026. YouTube je sečtený ze všech položek YouTube, Apple za iTunes a Apple Music. Služby posílají vyúčtování se zpožděním 2–3 měsíců. Součet řádků je o 0,02 USD menší než celkem, DistroKid zaokrouhluje každou službu zvlášť. Jak se peníze dělí a co platíme, je na stránce <a href="distribuce.html">Vydávání</a>.</p>
+</section>
+<section>
+<h2>Last.fm</h2>
 <p><a class="lfmbtn" href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">Pozor Mamut na last.fm ↗</a></p>
-<h2>Celkem</h2>
 <div class="kpis"><div class="kpi"><b>9</b><span>posluchačů</span></div><div class="kpi"><b>242</b><span>přehrání (scrobblů)</span></div></div>
 <p>Nejvíc posluchačů mají <b>Pozitivní myšlení</b> a <b>Mamut</b> (6).</p>
 </section>
 <section>
-<h2>Písničky</h2>
+<h2>Písničky na last.fm</h2>
 <p class="lead">Za celou dobu, seřazené podle počtu posluchačů. Posluchač = jeden účet na last.fm, který písničku aspoň jednou přehrál.</p>
 <div class="tbl"><table class="lfm"><thead><tr><th class="n">#</th><th>Písnička</th><th class="n">Posluchači</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
 <tr><td class="n">1</td><td><a href="https://www.last.fm/music/Pozor+Mamut/_/Pozitivní+myšlení" target="_blank" rel="noopener">Pozitivní myšlení</a></td><td class="n">6</td><td class="g"><span class="t"><i style="width:100.0%"></i></span></td></tr>
@@ -185,7 +203,7 @@ a{color:var(--accent)}
 </section>
 </main>
 <footer><div class="wrap">
-  Data z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a> opsáno 2026-12-03.
+  Data z DistroKidu a z <a href="https://www.last.fm/music/Pozor+Mamut" target="_blank" rel="noopener">last.fm</a>, opsaná ručně, last.fm 2026-12-03.
   Web kapely: <a href="https://pozormamut.cz/" target="_blank" rel="noopener">pozormamut.cz</a>.
 </div></footer>
 

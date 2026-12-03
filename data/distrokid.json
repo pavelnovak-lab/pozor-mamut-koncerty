@@ -1,0 +1,17 @@
+{
+ "stav": "2026-12-03",
+ "celkem": 21.18,
+ "zdroj": "DistroKid, Bank → Streamovací služby, podle služby (opsáno ručně)",
+ "sluzby": {
+  "YouTube (Red)": 7.67,
+  "iTunes": 4.78,
+  "Spotify": 4.21,
+  "YouTube (Reklamy)": 3.05,
+  "Tidal": 0.7,
+  "Apple Music": 0.62,
+  "Facebook": 0.09,
+  "Amazon Unlimited (Streamování)": 0.02,
+  "TikTok": 0.01,
+  "Amazon Prime (Streamování)": 0.01
+ }
+}
