@@ -60,7 +60,7 @@ def tabulka(rows, sloupce=None):
 def obecny(wb):
     out = []
     for ws in wb:
-        if ws.title.startswith('_') or ws.sheet_state != 'visible': continue
+        if ws.title.startswith('_') or ws.title.lower().startswith(('číselník', 'ciselnik')) or ws.sheet_state != 'visible': continue
         rows = [list(r) for r in ws.iter_rows(values_only=True)]
         for a, b in bloky(rows):
             out.append(tabulka([r[a:b] for r in rows]))
