@@ -104,7 +104,7 @@ def vahy(wb):
     data = [r for r in rows[1:] if r and r[0] and r[0] != 'Jak to funguje' and any(isinstance(r[j], (int, float)) for j, _ in cl)]
     if not data: return []
     cis = lambda v: (f'{v:g}'.replace('.', ',') if isinstance(v, (int, float)) else '')
-    out = ['<h3>Jak se dělí společné peníze</h3>', '<div class="tbl"><table class="vahy"><thead><tr><th>Rozpis</th><th>Kdy</th>'
+    out = ['<h3>Jak se dělí útrata</h3>', '<div class="tbl"><table class="vahy"><thead><tr><th>Rozpis</th><th>Kdy</th>'
            + ''.join(f'<th class="n">{e(n).replace(" ", "&nbsp;")}</th>' for _, n in cl) + '</tr></thead><tbody>']
     for r in data:
         pz = e(r[jp] or '') if jp is not None else ''
@@ -112,7 +112,7 @@ def vahy(wb):
                    + ''.join(f'<td class="n{" nula" if r[j] in (0, None) else ""}">{cis(r[j]) or "0"}</td>' for j, _ in cl)
                    + '</tr>')
     out.append('</tbody></table></div>')
-    out.append('<p class="sub">Váhy jsou poměr: 1 a 1 = napůl, 2 a 1 = dvě třetiny a třetina, 0 = nepodílí se. '
+    out.append('<p class="sub">Váhy jsou poměr (klidně v Kč): 1 a 1 = napůl, 2 a 1 = dvě třetiny a třetina, 0 = nepodílí se. '
                'Platí řádek pro daný koncert, jinak výchozí.</p>')
     return out
 
@@ -135,8 +135,9 @@ def platby(wb):
                 li.append(f'<tr><td>{kdo(r[0])}</td><td class="n {cls}">{("+" if s > 0.5 else "") + cislo(round(s)) if abs(s) > 0.5 else "0"}</td>'
                           f'<td>{e(r[ix["Stav"]] or "")}</td></tr>')
             li.append('</tbody></table></div>')
-            li.append('<p class="sub">Saldo + = má dostat, − = má doplatit. Kapela ani útrata nejsou osoby: jejich výdaje a příjmy '
-                      'se rozpočítají na členy podle vah níže. Počítají se jen zaplacené platby.</p>')
+            li.append('<p class="sub">Saldo + = má dostat, − = má doplatit. 🦣 Kapela je kasička: − = kapela dluží členům, '
+                      '+ = členové mají u sebe peníze kapely (třeba vstupné vybrané na místě). 🍻 Útrata z baru se dělí '
+                      'na členy podle vah níže. Počítají se jen zaplacené platby.</p>')
             out += li
     out += vahy(wb)
     # platby po koncertech
