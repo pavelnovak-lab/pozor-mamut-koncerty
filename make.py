@@ -144,8 +144,14 @@ for f in sorted(lsjson('Koncerty/Videopozvánky'), key=lambda f: f['Name']):
     m = DATUM.match(f['Name'])
     if f['IsDir'] or not m or not VID.search(f['Name']): continue
     mat[m.group(1)]['pozvanky'].append(dict(url='https://drive.google.com/file/d/{}/view'.format(f['ID']), src=f['Name']))
-for f in lsjson('Písničky/Playlisty'):
+lsjson_cache_pl = lsjson('Písničky/Playlisty')
+playlist_necitelne = []  # .odt, .docx, .heic… web neumí přečíst → hlásí se na konci (a v noci na ntfy)
+for f in lsjson_cache_pl:
     if f['IsDir']: continue
+    if not re.search(r'\.(txt|jpe?g|png|webp)$', f['Name'], re.I):
+        if not any(g['Name'][:10] == f['Name'][:10] and re.search(r'\.(txt|jpe?g|png|webp)$', g['Name'], re.I)
+                   for g in lsjson_cache_pl): playlist_necitelne.append(f['Name'])
+        continue
     for d in DATUM.findall(f['Name']):
         if f['Name'].lower().endswith('.txt'):
             text = subprocess.run(['rclone', 'cat', ROOT + 'Písničky/Playlisty/' + f['Path']], check=True, capture_output=True, text=True).stdout
@@ -422,6 +428,9 @@ print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, 
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
                        and not re.search(r'zkušebn|nahrávání|studio', m['zdroj'][k], re.I)})
+if playlist_necitelne:
+    print('\nNa web se nedostalo (Playlisty):')
+    for p in playlist_necitelne: print('  playlist web nepřečte (chce .txt nebo fotku), chybí .txt ani fotka se stejným datem:', p)
 if nezarazene or bez_koncertu:
     print('\nNa web se nedostalo (Fotky a videa):')
     for p in nezarazene: print('  název nezačíná datem RRRR-MM-DD:', p)
