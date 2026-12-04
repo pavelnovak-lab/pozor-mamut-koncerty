@@ -5,6 +5,9 @@
 <style>
 __STYLE__
 /* jen stránka s písničkami */
+.urc{margin:0 0 14px}.urc h3{font:600 15px var(--f-body);margin:0 0 4px}.urc h3 small{font-weight:400;color:var(--muted)}
+.urc .pl{font-size:13px;color:var(--muted);margin:4px 0 0}
+#urcit code{font:12px var(--f-mono);overflow-wrap:anywhere}
 .ptbl td.p{font-weight:600;min-width:9em}
 .ptbl td.h{font:13px var(--f-mono);white-space:nowrap}
 .ptbl td.h small{display:block;color:var(--muted);font:12px var(--f-body);white-space:normal}
@@ -31,10 +34,15 @@ __STYLE__
     <h2>Všechny písničky</h2>
     <p class="sub">Z playlistů, nahrávek ze zkušebny a ze studia a z textů na kapelním Disku. Nahoře písničky s nejnovější nahrávkou nebo textem.</p>
     <div class="filters" id="filtry" role="group" aria-label="Které písničky"></div>
-    <div class="tbl"><table class="ptbl"><thead><tr><th>Písnička</th><th>Poslední záznam</th><th>Naživo</th><th>Nahrávky a text</th></tr></thead><tbody id="tb"></tbody></table></div>
-    <p class="legend">* Nahrávky, texty a videoklip jsou na kapelním Google Disku, otevřou se jen členům kapely. „Zkušebna“ a „studio“ vedou na nejnovější nahrávku. „Text“ je opravený text, „koncept“ strojový přepis z nahrávky k opravě. Odkazy s ▶ jsou veřejné.</p>
+    <div class="tbl"><table class="ptbl"><thead><tr><th>Písnička</th><th>Poslední záznam</th><th>Naživo</th><th>Nahrávky, text, videa</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="legend">🎥 = video z koncertu (rok; „kus“ = jen část písničky, „?“ = písnička nejistá). * Nahrávky, texty a videa jsou na kapelním Google Disku, otevřou se jen členům kapely. „Zkušebna“ a „studio“ vedou na nejnovější nahrávku. „Text“ je opravený text, „koncept“ strojový přepis z nahrávky k opravě. Odkazy s ▶ jsou veřejné.</p>
   </section>
 
+  <section id="urcit" hidden>
+    <h2>Videa k určení</h2>
+    <p class="sub">Videa z koncertů, u kterých nevíme, co se hraje. Kdo pozná písničku, přepíše název souboru na Disku: za pomlčku napíše písničku, třeba <code>2025-03-22 Praha, Dead Jack Club – Titáni (Jana J.) 05.mov</code>. Jen kus písničky: <code>– Titáni (kus)</code>, víc písniček: <code>– Titáni + Mamut</code>, nejistota: <code>(asi)</code>. Druhý den se video objeví u písničky.</p>
+    <div id="urcit-list"></div>
+  </section>
   <section id="pisne">
     <h2>Co hrajeme nejčastěji</h2>
     <p class="sub" id="pisne-sub"></p>
@@ -57,7 +65,7 @@ const hrane = P.filter(p => p.n), st = P.filter(p => p.st), zk = P.filter(p => p
 $('#lede').textContent = `Známe ${P.length} ${plural(P.length,'písničku','písničky','písniček')}. ${hrane.length} z nich ${plural(hrane.length,'je','jsou','je')} na dochovaných playlistech, ${st.length} ${plural(st.length,'má','mají','má')} studiovou nahrávku a ${zk.length} nahrávku ze zkušebny.`;
 
 const a = (u, t, tit) => u ? `<a href="${u}" target="_blank" rel="noopener" title="${esc(tit)}">${t}<span class="lock">*</span></a>` : '';
-const odkazy = p => `<span class="nahr">${a(p.zk, 'zkušebna', 'Nahrávka ze zkušebny: ' + (p.zk_t || '') + (p.zk_n > 1 ? ` (nahrávek: ${p.zk_n})` : ''))}${a(p.st, 'studio' + (p.st_rok ? ' ' + p.st_rok : ''), 'Studiová nahrávka: ' + (p.st_t || ''))}${a(p.text, 'text', 'Text písničky')}${p.text ? '' : a(p.koncept, 'koncept textu', 'Strojový přepis textu k opravě')}${a(p.klip, 'videoklip', 'Videoklip')}${(p.verejne || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="Veřejný záznam">▶ ${esc(l.t)}</a>`).join('')}</span>`;
+const odkazy = p => `<span class="nahr">${a(p.zk, 'zkušebna', 'Nahrávka ze zkušebny: ' + (p.zk_t || '') + (p.zk_n > 1 ? ` (nahrávek: ${p.zk_n})` : ''))}${a(p.st, 'studio' + (p.st_rok ? ' ' + p.st_rok : ''), 'Studiová nahrávka: ' + (p.st_t || ''))}${a(p.text, 'text', 'Text písničky')}${p.text ? '' : a(p.koncept, 'koncept textu', 'Strojový přepis textu k opravě')}${a(p.klip, 'videoklip', 'Videoklip')}${(p.videa || []).map(v => a(v.url, '🎥 ' + v.s.slice(0, 4) + (v.kus ? ' kus' : '') + (v.asi ? '?' : ''), 'Video z koncertu ' + v.k + (v.autor ? ', natočil(a) ' + v.autor : '') + (v.kus ? ', jen kus písničky' : '') + (v.asi ? ', písnička nejistá' : ''))).join('')}${p.obal ? `<a href="${p.obal}" target="_blank" rel="noopener" title="Obal singlu">obal</a>` : ''}${(p.verejne || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="Veřejný záznam">▶ ${esc(l.t)}</a>`).join('')}</span>`;
 
 // nejhranější
 const mx = hrane.length ? hrane[0].n : 1;
@@ -79,4 +87,15 @@ const draw = () => {
 };
 $('#filtry').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = +b.dataset.i; draw(); });
 draw();
+
+// videa k určení: po koncertech, s nápovědou z playlistu
+const U = D.k_urceni || [];
+if (U.length) {
+  const n = U.reduce((s, k) => s + k.videa.length, 0);
+  $('#urcit').hidden = false;
+  $('#urcit .sub').insertAdjacentHTML('afterbegin', `${n} ${plural(n, 'video', 'videa', 'videí')} z ${U.length} ${plural(U.length, 'koncertu', 'koncertů', 'koncertů')}. `);
+  $('#urcit-list').innerHTML = U.map(k => `<div class="urc"><h3>${esc(k.k)} <small>· ${k.videa.length} ${plural(k.videa.length, 'video', 'videa', 'videí')}</small></h3>`
+    + `<span class="nahr">${k.videa.map(v => a(v.url, (v.nn || '🎥') + (new Set(k.videa.map(x => x.autor)).size > 1 && v.autor ? ' ' + esc(v.autor) : ''), 'Video ' + (v.nn || '') + (v.autor ? ', natočil(a) ' + v.autor : ''))).join('')}${a(k.slozka, 'složka', 'Celá složka koncertu na Disku')}</span>`
+    + (k.pisne.length ? `<p class="pl">Na playlistu: ${k.pisne.map(esc).join(', ')}</p>` : '<p class="pl">Playlist z tohoto koncertu nemáme.</p>') + '</div>').join('');
+}
 </script>

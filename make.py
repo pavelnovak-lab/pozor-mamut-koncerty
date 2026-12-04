@@ -276,6 +276,35 @@ for f in lsjson('Písničky/Videoklipy'):
     if not f['IsDir'] and VID.search(f['Name']) and '/' not in f['Path']: pisen(nazev_pisne(f['Name']), 1)['klip'] = DRIVE_F.format(f['ID'])
 def koncert_kratce(d):
     r = po_koncertech.get(d); return f"{fmt(r['d'])} {cisti_mesto(r['mesto'])}" if r else d
+# --- videa z koncertů u písniček ---
+# Fotky a videa/RRRR/RRRR-MM-DD Místo, akce/RRRR-MM-DD Místo, akce – Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4
+# Za pomlčkou písnička (víc v jednom videu přes „ + “), „(asi)“ = nejisté, „(kus)“/„(útržek)“ = jen část písničky.
+# Druh místo písničky (sestřih, koncert, rozhovor…) se k písničkám nepřiřazuje. Video bez písničky jde do „K určení“.
+DRUHY_VIDEA = {'sestrih', 'koncert', 'celykoncert', 'rozhovor', 'videopozvanka', 'zaznam', 'atmosfera', 'publikum'}
+ZNACKY_VIDEA = {'asi', 'kus', 'útržek', 'utrzek', 'celá', 'cela'}
+videa_neznama, videa_nepoznana = collections.defaultdict(list), []
+for f in fv:
+    casti = f['Path'].split('/')
+    if f['IsDir'] or not VID.search(f['Name']) or not re.fullmatch(r'\d{4}', casti[0]): continue
+    m = DATUM.match(f['Name']) or (len(casti) > 2 and DATUM.match(casti[1]))
+    if not m: continue
+    d = m.group(1); jm = VID.sub('', f['Name'])
+    zav = [z.strip() for z in re.findall(r'\(([^)]*)\)', jm)]
+    autor = next((z for z in reversed(zav) if z.lower() not in ZNACKY_VIDEA), '')
+    bez_zav = re.sub(r'\s*\([^)]*\)', '', jm).strip()
+    nn = (re.search(r'\s(\d{1,3})$', bez_zav) or [None, ''])[1]
+    za = re.sub(r'\s+\d{1,3}$', '', bez_zav.split(' – ', 1)[1]).strip() if ' – ' in bez_zav else ''
+    v = dict(url=DRIVE_F.format(f['ID']), s=d, k=koncert_kratce(d), nn=nn, autor='' if autor in ('neznámý', '') else autor,
+             asi='asi' in [z.lower() for z in zav], kus=bool({'kus', 'útržek', 'utrzek'} & {z.lower() for z in zav}))
+    if not za: videa_neznama[d].append(v); continue
+    if bez_hacku(za) in DRUHY_VIDEA: continue
+    for n in za.split(' + '):
+        if klic_pisne(n) in katalog: katalog[klic_pisne(n)].setdefault('videa', []).append(v)
+        else: videa_nepoznana.append(f['Name'])
+k_urceni = [dict(k=koncert_kratce(d), s=d, slozka=mat[d]['videa'], pisne=mat[d]['pisne'], videa=sorted(v, key=lambda x: x['nn']))
+            for d, v in sorted(videa_neznama.items(), reverse=True)]
+# obaly singlů: obrazky/obal-NN-nazev-pisne.jpg (veřejné)
+OBALY = {bez_hacku(re.sub(r'^obal-\d+-|\.jpe?g$', '', o)): 'obrazky/' + o for o in os.listdir(TU + '/obrazky') if re.match(r'obal-\d+-.*\.jpe?g$', o)}
 katalog_web = []
 for z in katalog.values():
     zk = max(z['zk'], key=zk_klic) if z['zk'] else None; st = max(z['st'], key=st_klic) if z['st'] else None
@@ -289,6 +318,7 @@ for z in katalog.values():
         zk=zk and DRIVE_F.format(zk['ID']), zk_t=zk and zk['Name'], zk_n=len(z['zk']),
         st=st and DRIVE_F.format(st['ID']), st_t=st and st['Path'], st_rok=st and st['Path'].split('/')[0][:4],
         text=z['text'], koncept=z['koncept'], klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1],
+        videa=sorted(z.get('videa', []), key=lambda v: v['s'], reverse=True), obal=OBALY.get(bez_hacku(z['p'])),
         pozn=PISNE_EXTRA.get(z['p'], {}).get('pozn'), verejne=[dict(t=t, url=u) for t, u in PISNE_EXTRA.get(z['p'], {}).get('odkazy', [])]))
 katalog_web.sort(key=lambda x: (-x['n'], bez_hacku(x['p'])))  # pro žebříček; stránka si řadí sama podle posledního záznamu
 pisne = [x for x in katalog_web if x['n']]
@@ -409,7 +439,7 @@ html, cela = stranka('template.html', DATA)
 open(TU + '/nahled.html', 'w', encoding='utf-8').write(html)  # fragment pro náhled v Artifactu
 open(TU + '/index.html', 'w', encoding='utf-8').write(cela)
 open(TU + '/pisnicky.html', 'w', encoding='utf-8').write(stranka('template-pisnicky.html', dict(
-    katalog=katalog_web, playlistu=len(sl_koncerty), aktualizace=DATA['aktualizace']))[1])
+    katalog=katalog_web, playlistu=len(sl_koncerty), k_urceni=k_urceni, aktualizace=DATA['aktualizace']))[1])
 open(TU + '/distribuce.html', 'w', encoding='utf-8').write(stranka('template-distribuce.html', {})[1])  # ručně psaný obsah
 import penize  # tabulky z Disku Kapela/Peníze; při chybě stránku nechá být, ať nespadne celý web
 try:
@@ -431,6 +461,9 @@ bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 
 if playlist_necitelne:
     print('\nNa web se nedostalo (Playlisty):')
     for p in playlist_necitelne: print('  playlist web nepřečte (chce .txt nebo fotku), chybí .txt ani fotka se stejným datem:', p)
+if videa_nepoznana:
+    print('\nVideo s písničkou, kterou web nezná (překlep? nebo doplnit VARIANTY):')
+    for p in videa_nepoznana: print('  ', p)
 if nezarazene or bez_koncertu:
     print('\nNa web se nedostalo (Fotky a videa):')
     for p in nezarazene: print('  název nezačíná datem RRRR-MM-DD:', p)
