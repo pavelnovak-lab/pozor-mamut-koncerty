@@ -224,7 +224,7 @@ st_klic = lambda f: (f['Path'].split('/')[0][:7], len(f['Path'].split('/')) == 2
 # Různé názvy téže písničky sjednotí VARIANTY (klíč = název bez háčků a mezer).
 VARIANTY = {'jaro': 'Jaro (Sněženky u popelnic)', 'snezenkyupopelnic': 'Jaro (Sněženky u popelnic)',
             'titanivtartaru': 'Titáni', 'gember': 'Gambler', 'spravnejcas': 'Je správnej čas',
-            'blinky': 'Blinky 182', 'reggae': 'Sláva sláva slunci', 'houby': 'Otrávená', 'zitrauzlidinebudou': 'Lachtan', 'jeronimo': 'Geronimo'}
+            'blinky': 'Blinky 182', 'reggae': 'Sluneční reggae', 'slavaslavaslunci': 'Sluneční reggae', 'houby': 'Otrávená', 'zitrauzlidinebudou': 'Lachtan', 'jeronimo': 'Geronimo'}
 MESICE = 'leden|únor|březen|duben|květen|červen|červenec|srpen|září|říjen|listopad|prosinec'
 def nazev_pisne(nazev):
     n = re.sub(r'\.[A-Za-z0-9]{2,5}$', '', nazev).replace('_', ' ')
