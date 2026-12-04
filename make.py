@@ -165,7 +165,7 @@ fv = lsjson('Fotky a videa')
 for f in fv:
     casti = f['Path'].split('/')
     m = DATUM.match(casti[-1])
-    if not m: continue
+    if not m or casti[0] == 'Mimo pódium': continue  # hospody, cesty, oslavy: ke koncertům nepatří
     d = m.group(1)
     if f['IsDir'] and len(casti) == 2:  # složka akce: RRRR/RRRR-MM-DD Místo, akce/
         uvnitr = [g['Name'] for g in fv if g['Path'].startswith(f['Path'] + '/')]
