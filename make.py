@@ -266,10 +266,11 @@ for f in lsjson('Písničky/Texty', cas=True):
     # Google dokument / docx se otevře v Dokumentech, txt, md, pdf i obrázek (fotka textu) v náhledu Disku
     doc = f['Name'].lower().endswith('.docx')
     url = ('https://docs.google.com/document/d/{}/edit' if doc else DRIVE_F).format(f['ID'])
-    if 'Koncept' in f['Path']: z['koncept'] = url
+    if 'Koncept' in f['Path']: z['koncept'] = url; z['koncept_d'] = f['Name'][:10]
     else:
-        # datovaná verze je novější; mezi nedatovanými má přednost dokument před md a txt
-        if not z['text'] or f['Name'][:4].isdigit() or (doc and not z.get('text_doc')): z['text'] = url; z['text_doc'] = doc
+        # nejnovější datovaná verze vyhrává; mezi nedatovanými má přednost dokument před md, txt a fotkou
+        kl = (f['Name'][:10] if DATUM.match(f['Name']) else '', doc)
+        if not z['text'] or kl > z['text_kl']: z['text'] = url; z['text_kl'] = kl
         # datum textu: z názvu, jinak poslední úprava dokumentu
         z['text_d'] = max(z['text_d'], DATUM.match(f['Name']).group(1) if DATUM.match(f['Name']) else f['ModTime'][:10])
 for f in lsjson('Písničky/Videoklipy'):
@@ -317,7 +318,7 @@ for z in katalog.values():
     katalog_web.append(dict(p=z['p'], n=z['n'], prvne=hr and koncert_kratce(hr[0]), naposled=hr and koncert_kratce(hr[-1]),
         zk=zk and DRIVE_F.format(zk['ID']), zk_t=zk and zk['Name'], zk_n=len(z['zk']),
         st=st and DRIVE_F.format(st['ID']), st_t=st and st['Path'], st_rok=st and st['Path'].split('/')[0][:4],
-        text=z['text'], koncept=z['koncept'], klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1],
+        text=z['text'], koncept=z['koncept'], koncept_nov=bool(z['koncept'] and z.get('koncept_d', '') > z['text_d']), klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1],
         videa=sorted(z.get('videa', []), key=lambda v: v['s'], reverse=True), obal=OBALY.get(bez_hacku(z['p'])),
         pozn=PISNE_EXTRA.get(z['p'], {}).get('pozn'), verejne=[dict(t=t, url=u) for t, u in PISNE_EXTRA.get(z['p'], {}).get('odkazy', [])]))
 katalog_web.sort(key=lambda x: (-x['n'], bez_hacku(x['p'])))  # pro žebříček; stránka si řadí sama podle posledního záznamu
