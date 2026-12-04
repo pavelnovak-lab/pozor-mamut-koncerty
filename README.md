@@ -46,3 +46,8 @@ Přehrání a výdělky bere `distrokid.py` z nejnovějšího podrobného výpis
 (Bank → „See Excruciating Detail“) uloženého jako `~/Dropbox/Kapela/Statistiky/excruciating_details_*.zip`.
 Do repa jde jen souhrn `data/distrokid.json`, surový výpis ne. Nový výpis stačí uložit do té složky,
 noční běh ho sám zpracuje.
+
+## Videa z koncertů u písniček
+Video ve `Fotky a videa/RRRR/…` se přiřadí k písničce podle názvu: `RRRR-MM-DD Místo, akce – Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4`.
+Druh místo písničky (`sestřih`, `koncert`, `rozhovor`) se nepřiřazuje. Video bez písničky je na `pisnicky.html` v sekci
+„Videa k určení“ s playlistem koncertu. Neznámý název písničky noční běh nahlásí. Obaly singlů: `obrazky/obal-NN-nazev.jpg`.
