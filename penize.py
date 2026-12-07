@@ -81,7 +81,7 @@ def tricka(wb):
 # --- tabulka plateb (listy Platby + Vyrovnání): číselníkové položky jako symboly, typ platby barvou ---
 ZACO = {'zvukař': '🎚️', 'pozvaná kapela': '🎸', 'bar': '🍺', 'benzín': '⛽', 'vstupné / vybráno': '🎟️', 'vstupné': '🎟️',
         'honorář': '💰', 'tričko': '👕', 'vyrovnání dluhu': '🤝', 'zkušebna': '🏠', 'nálepky a merch': '🏷️', 'ostatní': '•'}
-KDO = {'bar': '🍺', 'benzínka': '⛽', 'zvukař': '🎚️', 'pozvaná kapela': '🎸', 'návštěvníci': '👥', 'pořadatel': '🎪', 'kapela': '🦣', 'útrata': '🍻'}
+KDO = {'bar': '🍺', 'benzínka': '⛽', 'zvukař': '🎚️', 'pozvaná kapela': '🎸', 'návštěvníci': '👥', 'pořadatel': '🎪', 'kapela': '🦣', 'útrata': '🍻', 'benzín': '⛽'}
 TYP = {'výdaj': ('vydaj', '−', 'výdaj'), 'příjem': ('prijem', '+', 'příjem'), 'převod': ('prevod', '⇄', 'převod')}
 STAV = {'zaplaceno': ('✓', 'zaplaceno', 'ok'), 'čeká': ('⏳', 'čeká', 'ceka'), 'ověřit': ('?', 'ověřit', 'ceka'), 'zjistit': ('?', 'zjistit', 'ceka')}
 
@@ -104,7 +104,7 @@ def vahy(wb):
     data = [r for r in rows[1:] if r and r[0] and r[0] != 'Jak to funguje' and any(isinstance(r[j], (int, float)) for j, _ in cl)]
     if not data: return []
     cis = lambda v: (f'{v:g}'.replace('.', ',') if isinstance(v, (int, float)) else '')
-    out = ['<h3>Jak se dělí útrata</h3>', '<div class="tbl"><table class="vahy"><thead><tr><th>Rozpis</th><th>Kdy</th>'
+    out = ['<h3>Jak se dělí útrata a benzín</h3>', '<div class="tbl"><table class="vahy"><thead><tr><th>Rozpis</th><th>Kdy</th>'
            + ''.join(f'<th class="n">{e(n).replace(" ", "&nbsp;")}</th>' for _, n in cl) + '</tr></thead><tbody>']
     for r in data:
         pz = e(r[jp] or '') if jp is not None else ''
@@ -136,8 +136,8 @@ def platby(wb):
                           f'<td>{e(r[ix["Stav"]] or "")}</td></tr>')
             li.append('</tbody></table></div>')
             li.append('<p class="sub">Saldo + = má dostat, − = má doplatit. 🦣 Kapela je kasička: − = kapela dluží členům, '
-                      '+ = členové mají u sebe peníze kapely (třeba vstupné vybrané na místě). 🍻 Útrata z baru se dělí '
-                      'na členy podle vah níže. Počítají se jen zaplacené platby.</p>')
+                      '+ = členové mají u sebe peníze kapely (třeba vstupné vybrané na místě). 🍻 Útrata z baru a ⛽ benzín se dělí '
+                      'na členy podle vah níže (benzín jen mezi ty, kdo jeli). Počítají se jen zaplacené platby.</p>')
             out += li
     out += vahy(wb)
     # platby po koncertech
@@ -152,10 +152,11 @@ def platby(wb):
         pri = sum(x['Kč'] for x in zapl if x.get('Typ') == 'příjem' and (x.get('Na účet') or '') == 'Kapela')
         vys = pri - vyd
         ut = sum(x['Kč'] for x in zapl if x.get('Typ') == 'výdaj' and (x.get('Na účet') or '') == 'Útrata')
+        bz = sum(x['Kč'] for x in zapl if x.get('Typ') == 'výdaj' and (x.get('Na účet') or '') == 'Benzín')
         out.append(f'<h3>{e(nazev)}{" · " + datum(dk) if dk else ""}</h3>')
         out.append(f'<p class="bil">Za kapelu: výdaje <b class="vydaj">−{cislo(vyd)}</b> · příjmy <b class="prijem">+{cislo(pri)}</b> · '
                    f'výsledek <b class="{"prijem" if vys > 0 else "vydaj" if vys < 0 else "prevod"}">{("+" if vys > 0 else "") + cislo(vys)} Kč</b>'
-                   + (f' · 🍻 útrata zvlášť {cislo(ut)} Kč' if ut else '') + '</p>')
+                   + (f' · 🍻 útrata zvlášť {cislo(ut)} Kč' if ut else '') + (f' · ⛽ benzín zvlášť {cislo(bz)} Kč' if bz else '') + '</p>')
         out.append('<div class="tbl"><table class="plat"><thead><tr><th>Datum</th><th>Za co</th><th>Kdo → komu</th><th class="n">Kč</th><th title="Stav">Stav</th></tr></thead><tbody>')
         for x in sorted(xs, key=lambda x: (x.get('Datum platby') is None, x.get('Datum platby') or dt.datetime.max)):
             typ = TYP.get((x.get('Typ') or '').strip(), ('prevod', '', x.get('Typ') or ''))
