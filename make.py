@@ -420,10 +420,11 @@ STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distri
 import lastfm
 if not (lastfm.klic() or os.path.exists(lastfm.SNIMEK)):  # Poslechy v menu, až budou data z last.fm
     STRANKY = [s for s in STRANKY if s[0] != 'poslechy.html']
-# přepínač motivu: tlačítko v menu, skript v <head> (bez probliknutí) a obsluha kliknutí na konci <body>
-MOTIV_HEAD = '<script>try{var m=localStorage.getItem("mamut-motiv");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>\n'
+# motiv: světlý ve dne / tmavý v noci podle slunce, telefon s tmavým režimem vždy tmavý (motiv.js, kopie v merch/template.html);
+# skript v <head> (bez probliknutí) obsluhuje i kliknutí na tlačítko .motiv v menu
+MOTIV_HEAD = '<script>\n' + open(TU + '/motiv.js', encoding='utf-8').read() + '</script>\n'
 MOTIV_BTN = '<button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
-MOTIV_JS = '<script>\ndocument.querySelectorAll(".motiv").forEach(b=>b.addEventListener("click",()=>{\n  const sys=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";\n  const nov=(document.documentElement.dataset.theme||sys)==="dark"?"light":"dark";\n  try{nov===sys?localStorage.removeItem("mamut-motiv"):localStorage.setItem("mamut-motiv",nov)}catch(e){}\n  document.documentElement.dataset.theme=nov;dispatchEvent(new Event("mamut-motiv"));\n}));\n</script>\n'
+MOTIV_JS = ''
 def nav(sablona):
     tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
