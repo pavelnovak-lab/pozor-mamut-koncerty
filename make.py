@@ -433,7 +433,7 @@ obrys = json.load(open(TU + '/data/cz_obrys.json'))
 logo = open(LOGO, encoding='utf-8').read()
 ikona = '<link rel="icon" href="data:image/webp;base64,' + base64.b64encode(open(TU + '/data/logo.webp', 'rb').read()).decode() + '">\n'
 STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distribuce.html', 'Vydávání'),
-           ('penize.html', 'Peníze'), ('poslechy.html', 'Poslechy'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+           ('penize.html', 'Peníze'), ('zkusebna.html', 'Zkušebna'), ('poslechy.html', 'Poslechy'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
 import lastfm
 if not (lastfm.klic() or os.path.exists(lastfm.SNIMEK)):  # Poslechy v menu, až budou data z last.fm
     STRANKY = [s for s in STRANKY if s[0] != 'poslechy.html']
@@ -443,7 +443,7 @@ MOTIV_HEAD = '<script>\n' + open(TU + '/motiv.js', encoding='utf-8').read() + '<
 MOTIV_BTN = '<button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
 MOTIV_JS = ''
 def nav(sablona):
-    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
+    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-zkusebna.html': 'zkusebna.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
         f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + MOTIV_BTN + '</nav>')
 def stranka(sablona, data):
@@ -466,6 +466,12 @@ try:
         .replace('__PENIZE__', penize.sestav(ROOT)).replace('__AKT__', DATA['aktualizace']))
 except Exception as ex:
     print('penize.html se nepodařilo sestavit:', ex)
+import kalendar  # nejbližší akce z kapelního kalendáře (gog); bez spojení vezme poslední snímek
+try:
+    open(TU + '/zkusebna.html', 'w', encoding='utf-8').write(stranka('template-zkusebna.html', {})[1]
+        .replace('__AKCE__', kalendar.sestav()).replace('__AKT__', DATA['aktualizace']))
+except Exception as ex:
+    print('zkusebna.html se nepodařilo sestavit:', ex)
 # lastfm: poslechovost z last.fm; bez klíče a bez snímku stránku vynechá
 try:
     obsah, kdy = lastfm.sestav()
