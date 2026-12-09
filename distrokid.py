@@ -123,7 +123,10 @@ def graf(s):
             f'<div class="qgraf" style="--qn:{len(q)}" role="img" aria-label="Přehrání po čtvrtletích">{"".join(sl)}</div>'
             f'<div class="qroky" style="--qn:{len(q)}" aria-hidden="true">{"".join(popisky)}</div></div>'
             f'<p class="qinfo" id="qinfo" aria-live="polite">Najeď nebo ťukni na sloupec.</p>'
-            f'<div class="key qkey">{legenda}</div>')
+            f'<div class="key qkey">{legenda}</div>'
+            '<p class="sub">Spotify od dubna 2024 chybí: platí jen za skladby s aspoň 1 000 přehráními za 12 měsíců, '
+            'žádná naše na to nemá, a DistroKid proto nic nevykazuje. Poslechy jsou vidět jen ve Spotify for Artists '
+            '(<a href="distribuce.html#platby">Jak služby platí</a>).</p>')
 
 
 def sekce():
