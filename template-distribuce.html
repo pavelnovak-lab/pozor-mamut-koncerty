@@ -15,6 +15,8 @@ td.g{width:40%;min-width:56px;vertical-align:middle}
 .vydelky td:first-child{white-space:normal}
 .vydelky td:nth-child(2),.vydelky td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.vydelky td,.vydelky th{padding-inline:6px}td.g{width:25%}}
+.platy td.g{width:16%;min-width:60px}
+.platy td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
 td.g .t{display:block;height:14px;background:var(--panel);border-radius:0 4px 4px 0;overflow:hidden}
 td.g .t i{display:block;height:100%;min-width:2px;background:var(--accent);border-radius:0 4px 4px 0}
 main h3{font:600 17px/1.3 var(--f-body);margin:22px 0 6px}
@@ -160,16 +162,16 @@ main h3{font:600 17px/1.3 var(--f-body);margin:22px 0 6px}
     <h2>Jak služby platí</h2>
     <p class="sub">Proč ve statistikách DistroKidu od dubna 2024 chybí Spotify: Spotify od 1. 4. 2024 platí jen za skladby, které mají za posledních 12 měsíců aspoň 1 000 přehrání (a navíc neveřejný minimální počet posluchačů). Naše nejposlouchanější skladba Mamut měla za 12 měsíců do března 2024 jen 190 přehrání na Spotify, celá deska 1 010. Žádná skladba tedy limit nesplnila a Spotify za ni DistroKidu nic neposlal. Ve výpisu DistroKidu jsou jen řádky s penězi, proto zmizela i přehrání. Lidé nás na Spotify dál poslouchají, jen se to ukáže až ve Spotify for Artists. Platí to u všech distributorů, změnou distributora se to nespraví.</p>
     <p>Skoro všechny služby dělí peníze pro-rata: příjmy z předplatného a reklam za měsíc v dané zemi se sečtou a rozdělí podle podílu na všech přehráních. Pevná sazba za přehrání neexistuje, záleží na zemi, typu účtu (placený, nebo zdarma s reklamami) a měsíci. Distributor pak pošle svůj podíl dál (DistroKid 100 %, RouteNote Free 85 %).</p>
-    <div class="tbl"><table class="dtbl"><thead><tr><th>Služba</th><th>Jak platí</th><th>Nám vyšlo za přehrání</th></tr></thead><tbody>
-      <tr><td>Spotify</td><td>pro-rata; od dubna 2024 jen skladby s aspoň 1 000 přehráními za 12 měsíců, ostatní peníze se rozdělí mezi zbytek; podvodná přehrání pokutuje distributora</td><td>4,0 haléře (2021–březen 2024)</td></tr>
-      <tr><td>YouTube a YouTube Music</td><td>dva proudy: podíl z předplatného Premium a Music (pro-rata, dává víc) a podíl z reklam u Art Tracků a videí přes Content ID; Content ID platí i za cizí videa s naší hudbou</td><td>11 haléřů</td></tr>
-      <tr><td>Apple Music</td><td>pro-rata, bez reklamní verze (jen placené účty), bez minimálního počtu přehrání; iTunes platí za koupi (deska 96 Kč)</td><td>9,6 haléře</td></tr>
-      <tr><td>Tidal</td><td>pro-rata, jen placené účty, bez minimálního počtu přehrání</td><td>16 haléřů</td></tr>
-      <tr><td>Deezer</td><td>„artist-centric“ (od 2023): přehrání profesionálních umělců (aspoň 1 000 přehrání a 500 posluchačů za měsíc) se počítá dvojnásobně, přehrání vyhledaná posluchačem víc než algoritmem; do konce 2027 chce přejít na user-centric (peníze posluchače jdou jen těm, které poslouchá)</td><td>–</td></tr>
-      <tr><td>Amazon Music</td><td>pro-rata, zvlášť Prime a Unlimited</td><td>7,2 haléře</td></tr>
-      <tr><td>Facebook a Instagram</td><td>hudební knihovna pro videa a příběhy; platí se z licencí, ne za poslech</td><td>0,3 haléře</td></tr>
-      <tr><td>TikTok</td><td>paušální licence rozdělená podle použití ve videích</td><td>2,0 haléře</td></tr>
-      <tr><td>SoundCloud</td><td>„fan-powered“: předplatné posluchače jde těm, které poslouchá (user-centric); přes DistroKid tam nejsme</td><td>–</td></tr>
+    <div class="tbl"><table class="dtbl platy"><thead><tr><th>Služba</th><th>Jak platí</th><th>Nám vyšlo za přehrání</th><th class="g" aria-hidden="true"></th></tr></thead><tbody>
+      <tr><td>Spotify</td><td>pro-rata; od dubna 2024 jen skladby s aspoň 1 000 přehráními za 12 měsíců, ostatní peníze se rozdělí mezi zbytek; podvodná přehrání pokutuje distributora</td><td>4,0 haléře (2021–březen 2024)</td><td class="g" aria-hidden="true"><span class="t"><i style="width:24.9%"></i></span></td></tr>
+      <tr><td>YouTube a YouTube Music</td><td>dva proudy: podíl z předplatného Premium a Music (pro-rata, dává víc) a podíl z reklam u Art Tracků a videí přes Content ID; Content ID platí i za cizí videa s naší hudbou</td><td>11 haléřů</td><td class="g" aria-hidden="true"><span class="t"><i style="width:71.3%"></i></span></td></tr>
+      <tr><td>Apple Music</td><td>pro-rata, bez reklamní verze (jen placené účty), bez minimálního počtu přehrání; iTunes platí za koupi (deska 96 Kč)</td><td>9,6 haléře</td><td class="g" aria-hidden="true"><span class="t"><i style="width:60.3%"></i></span></td></tr>
+      <tr><td>Tidal</td><td>pro-rata, jen placené účty, bez minimálního počtu přehrání</td><td>16 haléřů</td><td class="g" aria-hidden="true"><span class="t"><i style="width:100.0%"></i></span></td></tr>
+      <tr><td>Deezer</td><td>„artist-centric“ (od 2023): přehrání profesionálních umělců (aspoň 1 000 přehrání a 500 posluchačů za měsíc) se počítá dvojnásobně, přehrání vyhledaná posluchačem víc než algoritmem; do konce 2027 chce přejít na user-centric (peníze posluchače jdou jen těm, které poslouchá)</td><td>–</td><td class="g" aria-hidden="true"></td></tr>
+      <tr><td>Amazon Music</td><td>pro-rata, zvlášť Prime a Unlimited</td><td>7,2 haléře</td><td class="g" aria-hidden="true"><span class="t"><i style="width:45.3%"></i></span></td></tr>
+      <tr><td>Facebook a Instagram</td><td>hudební knihovna pro videa a příběhy; platí se z licencí, ne za poslech</td><td>0,3 haléře</td><td class="g" aria-hidden="true"><span class="t"><i style="width:1.8%"></i></span></td></tr>
+      <tr><td>TikTok</td><td>paušální licence rozdělená podle použití ve videích</td><td>2,0 haléře</td><td class="g" aria-hidden="true"><span class="t"><i style="width:12.4%"></i></span></td></tr>
+      <tr><td>SoundCloud</td><td>„fan-powered“: předplatné posluchače jde těm, které poslouchá (user-centric); přes DistroKid tam nejsme</td><td>–</td><td class="g" aria-hidden="true"></td></tr>
     </tbody></table></div>
     <p class="sub">Sloupec „Nám vyšlo“ = výdělek z výpisu DistroKidu děleno počtem přehrání (2021–říjen 2026). Sazby v blozích distributorů se hodně liší a oficiální čísla služby nezveřejňují.</p>
   </section>
