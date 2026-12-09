@@ -266,6 +266,8 @@ for f in lsjson('Písničky/Texty', cas=True):
     # Google dokument / docx se otevře v Dokumentech, txt, md, pdf i obrázek (fotka textu) v náhledu Disku
     doc = f['Name'].lower().endswith('.docx')
     url = ('https://docs.google.com/document/d/{}/edit' if doc else DRIVE_F).format(f['ID'])
+    druh = 'koncept' if 'Koncept' in f['Path'] else 'pro DistroKid' if 'DistroKid' in f['Path'] else 'fotka' if OBR.search(f['Name']) else 'text'
+    z.setdefault('texty', []).append(dict(t=f['Name'], url=url, druh=druh))
     if 'Koncept' in f['Path']: z['koncept'] = url; z['koncept_d'] = f['Name'][:10]
     else:
         # nejnovější datovaná verze vyhrává; mezi nedatovanými má přednost dokument před md, txt a fotkou
@@ -306,8 +308,8 @@ k_urceni = [dict(k=koncert_kratce(d), s=d, slozka=mat[d]['videa'], pisne=mat[d][
             for d, v in sorted(videa_neznama.items(), reverse=True)]
 # obaly singlů: obrazky/obal-NN-nazev-pisne.jpg (veřejné)
 OBALY = {bez_hacku(re.sub(r'^obal-\d+-|\.jpe?g$', '', o)): 'obrazky/' + o for o in os.listdir(TU + '/obrazky') if re.match(r'obal-\d+-.*\.jpe?g$', o)}
-katalog_web = []
-for z in katalog.values():
+katalog_web = []; detail = {}
+for kl, z in katalog.items():
     zk = max(z['zk'], key=zk_klic) if z['zk'] else None; st = max(z['st'], key=st_klic) if z['st'] else None
     hr = sorted(z['hrano'])
     # poslední záznam: nahrávka ze zkušebny (datum v názvu), studio (měsíc nahrávání), text; koncepty z přepisu se nepočítají
@@ -321,6 +323,18 @@ for z in katalog.values():
         text=z['text'], koncept=z['koncept'], koncept_nov=bool(z['koncept'] and z.get('koncept_d', '') > z['text_d']), klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1],
         videa=sorted(z.get('videa', []), key=lambda v: v['s'], reverse=True), obal=OBALY.get(bez_hacku(z['p'])),
         pozn=PISNE_EXTRA.get(z['p'], {}).get('pozn'), verejne=[dict(t=t, url=u) for t, u in PISNE_EXTRA.get(z['p'], {}).get('odkazy', [])]))
+    katalog_web[-1]['id'] = kl
+    # detail písničky (jen stránka Písničky): všechny koncerty, nahrávky, texty
+    def misto_v_playlistu(d):
+        ps = [klic_pisne(x) for x in mat[d]['pisne']]
+        return [ps.index(kl) + 1, len(ps)] if kl in ps else None
+    detail[kl] = dict(
+        hrano=[dict(s=d, k=koncert_kratce(d), por=misto_v_playlistu(d), pl=[x['vel'] for x in mat[d]['playlist']],
+                    fotky=mat[d]['fotky'], videa=mat[d]['videa']) for d in sorted(set(z['hrano']), reverse=True)],
+        zk=[dict(s=dat(f['Name']), t=f['Name'], url=DRIVE_F.format(f['ID'])) for f in sorted(z['zk'], key=zk_klic, reverse=True)],
+        st=[dict(r=f['Path'].split('/')[0], t='/'.join(f['Path'].split('/')[1:]), url=DRIVE_F.format(f['ID']),
+                 fin=len(f['Path'].split('/')) == 2 or f['Path'].split('/')[1] in ('WAV', 'MP3')) for f in sorted(z['st'], key=st_klic, reverse=True)],
+        texty=sorted(z.get('texty', []), key=lambda t: (['text', 'fotka', 'pro DistroKid', 'koncept'].index(t['druh']), t['t'])))
 katalog_web.sort(key=lambda x: (-x['n'], bez_hacku(x['p'])))  # pro žebříček; stránka si řadí sama podle posledního záznamu
 pisne = [x for x in katalog_web if x['n']]
 
@@ -441,7 +455,7 @@ html, cela = stranka('template.html', DATA)
 open(TU + '/nahled.html', 'w', encoding='utf-8').write(html)  # fragment pro náhled v Artifactu
 open(TU + '/index.html', 'w', encoding='utf-8').write(cela)
 open(TU + '/pisnicky.html', 'w', encoding='utf-8').write(stranka('template-pisnicky.html', dict(
-    katalog=katalog_web, playlistu=len(sl_koncerty), k_urceni=k_urceni, aktualizace=DATA['aktualizace']))[1])
+    katalog=katalog_web, detail=detail, playlistu=len(sl_koncerty), k_urceni=k_urceni, aktualizace=DATA['aktualizace']))[1])
 open(TU + '/distribuce.html', 'w', encoding='utf-8').write(stranka('template-distribuce.html', {})[1])  # ručně psaný obsah
 import penize  # tabulky z Disku Kapela/Peníze; při chybě stránku nechá být, ať nespadne celý web
 try:

@@ -26,6 +26,15 @@ Skript páruje soubory na kapelním Disku podle data `RRRR-MM-DD` na začátku n
   (`Pozitivní myšlení text.jpg`). Datovaná verze `RRRR-MM-DD Název…` má přednost, mezi nedatovanými
   dokument před ostatními. Podsložka `Koncepty z přepisu (k opravě)/` → odkaz „koncept textu“.
 
+## Detail písničky
+
+Na `pisnicky.html` je název písničky tlačítko: rozbalí všechno, co k ní je – koncerty, kde se hrála (s pořadím
+v playlistu, fotkou papíru s playlistem, fotkami a videi z koncertu), videa z koncertů, všechny studiové nahrávky
+(finální i pracovní mixy), nahrávky ze zkušebny, texty (opravený text, fotka, verze pro DistroKid, koncept),
+videoklip a obal. Odkaz na písničku: `pisnicky.html#p-<klíč>` (název bez háčků a mezer, např. `#p-jihlavskaganga`).
+Datum koncertu vede na `index.html#k-RRRR-MM-DD`, kde se koncert zvýrazní a rozbalí playlist; písničky
+v playlistech u koncertů odkazují zpátky na detail písničky.
+
 ## Vydávání hudby
 
 `distribuce.html` je ručně psaná stránka o distributorech (`template-distribuce.html`, jen sdílí styl).

@@ -383,12 +383,22 @@ function nahr(jm) {
       (s.odkazy || []).forEach(l => { if (/^https:\/\//.test(l.url)) o.push(`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="Veřejný záznam">▶ ${esc(l.t)}</a>`); });
       return `<div class="mat">${o.join('')}</div>`;
     };
-    $('#tb').innerHTML = rows.map((s, i) => `<tr><td class="d">${s.d}</td><td>${esc(s.mesto || '')}</td><td>${esc(s.akce || '')}${s.sestava ? `<span class="sest">${esc(s.sestava)}</span>` : ''}</td><td class="k">${esc(s.kapely || '')}</td><td class="m">${mat(s, i)}</td></tr>`
-      + `<tr class="pl" id="pl-${i}" hidden><td colspan="5">${(s.m && s.m.pisne) ? '<ol>' + s.m.pisne.map(p => '<li>' + esc(p) + nahr(p) + '</li>').join('') + '</ol>' : ''}${(s.m && s.m.playlist || []).map(p => `<div class="src"><a href="${p.vel}" target="_blank" rel="noopener">Papír s playlistem</a></div>`).join('')}</td></tr>`).join('');
+    $('#tb').innerHTML = rows.map((s, i) => `<tr id="k-${s.s}"><td class="d">${s.d}</td><td>${esc(s.mesto || '')}</td><td>${esc(s.akce || '')}${s.sestava ? `<span class="sest">${esc(s.sestava)}</span>` : ''}</td><td class="k">${esc(s.kapely || '')}</td><td class="m">${mat(s, i)}</td></tr>`
+      + `<tr class="pl" id="pl-${i}" hidden><td colspan="5">${(s.m && s.m.pisne) ? '<ol>' + s.m.pisne.map(p => '<li>' + (NAHR[p] ? `<a href="pisnicky.html#p-${NAHR[p].id}" title="Všechno o písničce">${esc(p)}</a>` : esc(p)) + nahr(p) + '</li>').join('') + '</ol>' : ''}${(s.m && s.m.playlist || []).map(p => `<div class="src"><a href="${p.vel}" target="_blank" rel="noopener">Papír s playlistem</a></div>`).join('')}</td></tr>`).join('');
     window.__rowsSel = rows;
   };
   $('#filtry').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.r; draw(); });
   $('#tb').addEventListener('click', e => { const b = e.target.closest('button[data-pl]'); if (!b) return; const r = document.getElementById('pl-' + b.dataset.pl); r.hidden = !r.hidden; b.setAttribute('aria-expanded', String(!r.hidden)); });
   draw();
+  // odkaz index.html#k-RRRR-MM-DD (ze stránky Písničky): ukáže koncert a rozbalí playlist
+  const zHashe = () => {
+    const m = location.hash.match(/^#k-(\d{4}-\d{2}-\d{2})$/); if (!m) return;
+    if (!document.getElementById('k-' + m[1])) { sel = 'vše'; draw(); }
+    const tr = document.getElementById('k-' + m[1]); if (!tr) return;
+    const b = tr.querySelector('button[data-pl]');
+    if (b && b.getAttribute('aria-expanded') !== 'true') b.click();
+    tr.scrollIntoView({ block: 'center' }); tr.style.outline = '2px solid var(--accent)'; setTimeout(() => tr.style.outline = '', 2500);
+  };
+  window.addEventListener('hashchange', zHashe); zHashe();
 })();
 </script>

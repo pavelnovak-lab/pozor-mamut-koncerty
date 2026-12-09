@@ -14,6 +14,19 @@ __STYLE__
 .ptbl td .nahr{display:flex}
 .ptbl tr.nehrano td.p{font-weight:500;color:var(--muted)}
 .souhrn{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.ptbl td.p button.pn{all:unset;cursor:pointer;font-weight:inherit;color:inherit;border-bottom:1px dotted var(--muted)}
+.ptbl td.p button.pn:hover,.ptbl td.p button.pn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+.ptbl td.p button.pn::after{content:" ▸";color:var(--muted);font-size:.8em}
+.ptbl td.p button.pn[aria-expanded="true"]::after{content:" ▾"}
+.ptbl tr.det>td{background:var(--card,rgba(127,127,127,.06));padding:12px 14px 16px}
+.det h4{font:600 13px var(--f-body);margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.det h4:first-child{margin-top:0}
+.det ul{list-style:none;margin:0;padding:0;columns:2 18em;column-gap:24px}
+.det li{font-size:13px;margin:0 0 3px;break-inside:avoid}
+.det li .d{font:12px var(--f-mono);color:var(--muted);margin-right:6px}
+.det li a{color:var(--accent)}
+.det li small{color:var(--muted)}
+.det .odkaz{font-size:12px;margin-top:10px;color:var(--muted)}
 </style>
 
 <header class="band">
@@ -32,7 +45,7 @@ __STYLE__
 
   <section id="vse">
     <h2>Všechny písničky</h2>
-    <p class="sub">Z playlistů, nahrávek ze zkušebny a ze studia a z textů na kapelním Disku. Nahoře písničky s nejnovější nahrávkou nebo textem.</p>
+    <p class="sub">Z playlistů, nahrávek ze zkušebny a ze studia a z textů na kapelním Disku. Nahoře písničky s nejnovější nahrávkou nebo textem. Klikněte na název písničky: ukáže se, kdy a kde jsme ji hráli, všechny nahrávky, texty a videa.</p>
     <div class="filters" id="filtry" role="group" aria-label="Které písničky"></div>
     <div class="tbl"><table class="ptbl"><thead><tr><th>Písnička</th><th>Poslední záznam</th><th>Naživo</th><th>Nahrávky, text, videa</th></tr></thead><tbody id="tb"></tbody></table></div>
     <p class="legend">🎥 = video z koncertu (rok; „kus“ = jen část písničky, „?“ = písnička nejistá). * Nahrávky, texty a videa jsou na kapelním Google Disku, otevřou se jen členům kapely. „Zkušebna“ a „studio“ vedou na nejnovější nahrávku. „Text“ je opravený text, „koncept“ strojový přepis z nahrávky k opravě. Odkazy s ▶ jsou veřejné.</p>
@@ -80,13 +93,49 @@ const FILTRY = [['vše', () => true], ['hrajeme naživo', p => p.n], ['se studio
 let sel = 0;
 const draw = () => {
   $('#filtry').innerHTML = FILTRY.map((f, i) => `<button type="button" aria-pressed="${i === sel}" data-i="${i}">${f[0]}</button>`).join('');
-  $('#tb').innerHTML = PODLE_ZAZNAMU.filter(FILTRY[sel][1]).map(p => `<tr class="${p.n ? '' : 'nehrano'}"><td class="p">${esc(p.p)}${p.pozn ? `<span class="sest">${esc(p.pozn)}</span>` : ''}</td>`
+  $('#tb').innerHTML = PODLE_ZAZNAMU.filter(FILTRY[sel][1]).map(p => `<tr id="p-${p.id}" class="${p.n ? '' : 'nehrano'}"><td class="p"><button type="button" class="pn" data-id="${p.id}" aria-expanded="false">${esc(p.p)}</button>${p.pozn ? `<span class="sest">${esc(p.pozn)}</span>` : ''}</td>`
     + `<td class="h">${p.zaznam ? datum(p.zaznam) + `<small>${p.zaznam_co}</small>` : '–'}</td>`
     + `<td class="h">${p.n ? p.n + '×' + `<small>${p.prvne === p.naposled ? esc(p.naposled) : 'naposled ' + esc(p.naposled)}</small>` : '–'}</td>`
     + `<td>${odkazy(p)}</td></tr>`).join('');
 };
 $('#filtry').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = +b.dataset.i; draw(); });
 draw();
+
+// detail písničky: klik na název rozbalí všechny materiály; odkaz pisnicky.html#p-<id> ho otevře rovnou
+const Q = Object.fromEntries(P.map(p => [p.id, p]));
+const li = (d, html) => `<li>${d ? `<span class="d">${d}</span>` : ''}${html}</li>`;
+const ln = (u, t, tit) => u ? `<a href="${u}" target="_blank" rel="noopener"${tit ? ` title="${esc(tit)}"` : ''}>${t}</a><span class="lock">*</span>` : '';
+const detailHtml = id => {
+  const p = Q[id], x = (D.detail || {})[id] || {}, o = [];
+  if ((x.hrano || []).length) o.push(`<h4>Naživo · ${x.hrano.length}×</h4><ul>` + x.hrano.map(k => li(datum(k.s),
+    `<a href="index.html#k-${k.s}">${esc(k.k.replace(/^[0-9. ]+/, ''))}</a>` + (k.por ? ` <small>${k.por[0]}./${k.por[1]}</small>` : '')
+    + (k.pl || []).map((u, i) => ` <a href="${u}" target="_blank" rel="noopener" title="Fotka papíru s playlistem">playlist${k.pl.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('')
+    + (k.videa ? ' ' + ln(k.videa, 'videa', 'Videa z koncertu') : '') + (k.fotky ? ' ' + ln(k.fotky, 'fotky', 'Fotky z koncertu') : ''))).join('') + '</ul>');
+  if ((p.videa || []).length) o.push(`<h4>Videa z koncertů · ${p.videa.length}</h4><ul>` + p.videa.map(v => li(datum(v.s),
+    ln(v.url, esc(v.k.replace(/^[0-9. ]+/, '')) + (v.nn ? ' #' + v.nn : ''), 'Video na Disku') + (v.autor ? ` <small>natočil(a) ${esc(v.autor)}</small>` : '') + (v.kus ? ' <small>kus</small>' : '') + (v.asi ? ' <small>písnička nejistá</small>' : ''))).join('') + '</ul>');
+  if ((x.st || []).length) o.push(`<h4>Studio · ${x.st.length}</h4><ul>` + x.st.map(f => li(esc(f.r), ln(f.url, esc(f.t)) + (f.fin ? ' <small>finální</small>' : ''))).join('') + '</ul>');
+  if ((x.zk || []).length) o.push(`<h4>Zkušebna · ${x.zk.length}</h4><ul>` + x.zk.map(f => li(datum(f.s), ln(f.url, esc(f.t)))).join('') + '</ul>');
+  if ((x.texty || []).length) o.push(`<h4>Text · ${x.texty.length}</h4><ul>` + x.texty.map(t => li('', ln(t.url, esc(t.t)) + ` <small>${t.druh}</small>`)).join('') + '</ul>');
+  const dalsi = [p.klip && ln(p.klip, 'videoklip'), p.obal && `<a href="${p.obal}" target="_blank" rel="noopener">obal singlu</a>`,
+    ...(p.verejne || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">▶ ${esc(l.t)}</a>`)].filter(Boolean);
+  if (dalsi.length) o.push(`<h4>Další</h4><ul>${dalsi.map(h => li('', h)).join('')}</ul>`);
+  if (!o.length) o.push('<p class="odkaz">K písničce zatím nic nemáme.</p>');
+  o.push(`<p class="odkaz">Odkaz na tuhle písničku: <a href="#p-${id}">pisnicky.html#p-${id}</a> · * jen pro kapelu (Disk)</p>`);
+  return `<tr class="det" data-det="${id}"><td colspan="4"><div class="det">${o.join('')}</div></td></tr>`;
+};
+const prepni = (id, otevrit) => {
+  const b = document.querySelector(`button.pn[data-id="${id}"]`); if (!b) return;
+  const tr = b.closest('tr'), d = document.querySelector(`tr.det[data-det="${id}"]`);
+  if (d && otevrit !== true) { d.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+  if (!d) { tr.insertAdjacentHTML('afterend', detailHtml(id)); b.setAttribute('aria-expanded', 'true'); }
+};
+$('#tb').addEventListener('click', e => { const b = e.target.closest('button.pn'); if (b) prepni(b.dataset.id); });
+const zHashe = () => {
+  const m = location.hash.match(/^#p-(.+)$/); if (!m || !Q[m[1]]) return;
+  if (!document.getElementById('p-' + m[1])) { sel = 0; draw(); }
+  prepni(m[1], true); document.getElementById('p-' + m[1]).scrollIntoView({ block: 'start' });
+};
+window.addEventListener('hashchange', zHashe); zHashe();
 
 // videa k určení: po koncertech, s nápovědou z playlistu
 const U = D.k_urceni || [];
