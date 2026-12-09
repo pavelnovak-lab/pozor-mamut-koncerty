@@ -306,8 +306,11 @@ for f in fv:
         else: videa_nepoznana.append(f['Name'])
 k_urceni = [dict(k=koncert_kratce(d), s=d, slozka=mat[d]['videa'], pisne=mat[d]['pisne'], videa=sorted(v, key=lambda x: x['nn']))
             for d, v in sorted(videa_neznama.items(), reverse=True)]
-# obaly singlů: obrazky/obal-NN-nazev-pisne.jpg (veřejné)
-OBALY = {bez_hacku(re.sub(r'^obal-\d+-|\.jpe?g$', '', o)): 'obrazky/' + o for o in os.listdir(TU + '/obrazky') if re.match(r'obal-\d+-.*\.jpe?g$', o)}
+# obaly vydaných dvojsinglů: obrazky/obal-RRRR-MM-N-….jpg, ke kterým písničkám patří
+OBALY = {bez_hacku(n): 'obrazky/' + o for o, ns in {
+    'obal-2026-12-1-ganga-vstat.jpg': ['Jihlavská Ganga', 'Vstát a jít'],
+    'obal-2026-12-2-kopretina-kladivarka.jpg': ['Poslední kopretina', 'Kladivářka'],
+    'obal-2026-12-3-cas-muzy.jpg': ['Je správnej čas', 'Múzy']}.items() for n in ns if os.path.exists(TU + '/obrazky/' + o)}
 katalog_web = []; detail = {}
 for kl, z in katalog.items():
     zk = max(z['zk'], key=zk_klic) if z['zk'] else None; st = max(z['st'], key=st_klic) if z['st'] else None
