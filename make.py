@@ -280,7 +280,7 @@ for f in lsjson('Písničky/Videoklipy'):
 def koncert_kratce(d):
     r = po_koncertech.get(d); return f"{fmt(r['d'])} {cisti_mesto(r['mesto'])}" if r else d
 # --- videa z koncertů u písniček ---
-# Fotky a videa/RRRR/RRRR-MM-DD Místo, akce/RRRR-MM-DD Místo, akce – Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4
+# Fotky a videa/RRRR/RRRR-MM-DD Místo, akce/RRRR-MM-DD Místo, akce – (nebo -) Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4
 # Za pomlčkou písnička (víc v jednom videu přes „ + “), „(asi)“ = nejisté, „(kus)“/„(útržek)“ = jen část písničky.
 # Druh místo písničky (sestřih, koncert, rozhovor…) se k písničkám nepřiřazuje. Video bez písničky jde do „K určení“.
 DRUHY_VIDEA = {'sestrih', 'koncert', 'celykoncert', 'rozhovor', 'videopozvanka', 'zaznam', 'atmosfera', 'publikum'}
@@ -296,7 +296,9 @@ for f in fv:
     autor = next((z for z in reversed(zav) if z.lower() not in ZNACKY_VIDEA), '')
     bez_zav = re.sub(r'\s*\([^)]*\)', '', jm).strip()
     nn = (re.search(r'\s(\d{1,3})$', bez_zav) or [None, ''])[1]
-    za = re.sub(r'\s+\d{1,3}$', '', bez_zav.split(' – ', 1)[1]).strip() if ' – ' in bez_zav else ''
+    # oddělovač písničky: pomlčka „ – “ i obyčejný spojovník „ - “ (tak se to píše na klávesnici)
+    za = re.split(r'\s[–-]\s', bez_zav, maxsplit=1)
+    za = re.sub(r'\s+\d{1,3}$', '', za[1]).strip() if len(za) > 1 else ''
     v = dict(url=DRIVE_F.format(f['ID']), s=d, k=koncert_kratce(d), nn=nn, autor='' if autor in ('neznámý', '') else autor,
              asi='asi' in [z.lower() for z in zav], kus=bool({'kus', 'útržek', 'utrzek'} & {z.lower() for z in zav}))
     if not za: videa_neznama[d].append(v); continue
