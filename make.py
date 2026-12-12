@@ -211,7 +211,7 @@ def kmen(nazev):  # „2024-02-10_Jihlavská Ganga.aac“ → „jihlavskaganga�
 def verze(nazev):
     c = re.findall(r'(?:mix|verze)?\s*(\d+)\.?\s*(?:mix|verze)?', AUDIO.sub('', re.sub(r'^\d{4}(-\d{2}){0,2}|^\d{1,2}\s*-', '', nazev)))
     return int(c[-1]) if c else 1
-nahravky_zk = [f for f in lsjson('Písničky/Zkušebna') if not f['IsDir'] and AUDIO.search(f['Name'])
+nahravky_zk = [f for f in lsjson('Písničky/Zkušebna', cas=True) if not f['IsDir'] and AUDIO.search(f['Name'])
                and DATUM.match(f['Name'][:7] + '-01') and not re.search(r'K určení|Celá zkouška', f['Path'])]
 nahravky_st = [f for f in lsjson('Písničky/Studio a desky') if not f['IsDir'] and AUDIO.search(f['Name'])
                and not re.search(r'STOPY|mixdown', f['Path'], re.I)]
@@ -317,15 +317,18 @@ katalog_web = []; detail = {}
 for kl, z in katalog.items():
     zk = max(z['zk'], key=zk_klic) if z['zk'] else None; st = max(z['st'], key=st_klic) if z['st'] else None
     hr = sorted(z['hrano'])
-    # poslední záznam: nahrávka ze zkušebny (datum v názvu), studio (měsíc nahrávání), text; koncepty z přepisu se nepočítají
+    # poslední záznam: nahrávka ze zkušebny, studio (měsíc nahrávání), text; koncepty z přepisu se nepočítají.
+    # Nahrávka ze zkušebny se řadí stejně jako text podle toho, kdy přibyla na Disk (pozdější z data v názvu
+    # a poslední úpravy), aby nově vybrané nahrávky posunuly písničku nahoru; zobrazí se ale datum zkoušky.
     dat = lambda t: re.match(r'\d{4}(-\d{2}){0,2}', t).group(0)
-    zaznamy = [(dat(f['Name']), 'zkušebna') for f in z['zk']] + [(dat(f['Path']), 'studio') for f in z['st']] \
-              + ([(z['text_d'], 'text')] if z['text_d'] else [])
-    posl = max(zaznamy, default=('', ''))
+    zaznamy = [(max(dat(f['Name']), f.get('ModTime', '')[:10]), 'zkušebna', dat(f['Name'])) for f in z['zk']] \
+              + [(dat(f['Path']), 'studio', dat(f['Path'])) for f in z['st']] \
+              + ([(z['text_d'], 'text', z['text_d'])] if z['text_d'] else [])
+    posl = max(zaznamy, default=('', '', ''))
     katalog_web.append(dict(p=z['p'], n=z['n'], prvne=hr and koncert_kratce(hr[0]), naposled=hr and koncert_kratce(hr[-1]),
         zk=zk and DRIVE_F.format(zk['ID']), zk_t=zk and zk['Name'], zk_n=len(z['zk']),
         st=st and DRIVE_F.format(st['ID']), st_t=st and st['Path'], st_rok=st and st['Path'].split('/')[0][:4],
-        text=z['text'], koncept=z['koncept'], koncept_nov=bool(z['koncept'] and z.get('koncept_d', '') > z['text_d']), klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1],
+        text=z['text'], koncept=z['koncept'], koncept_nov=bool(z['koncept'] and z.get('koncept_d', '') > z['text_d']), klip=z['klip'], zaznam=posl[0], zaznam_co=posl[1], zaznam_d=posl[2],
         videa=sorted(z.get('videa', []), key=lambda v: v['s'], reverse=True), obal=OBALY.get(bez_hacku(z['p'])),
         pozn=PISNE_EXTRA.get(z['p'], {}).get('pozn'), verejne=[dict(t=t, url=u) for t, u in PISNE_EXTRA.get(z['p'], {}).get('odkazy', [])]))
     katalog_web[-1]['id'] = kl
