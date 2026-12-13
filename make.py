@@ -215,7 +215,8 @@ nahravky_zk = [f for f in lsjson('Písničky/Zkušebna', cas=True) if not f['IsD
                and DATUM.match(f['Name'][:7] + '-01') and not re.search(r'K určení|Celá zkouška', f['Path'])]
 nahravky_st = [f for f in lsjson('Písničky/Studio a desky') if not f['IsDir'] and AUDIO.search(f['Name'])
                and not re.search(r'STOPY|mixdown', f['Path'], re.I)]
-zk_klic = lambda f: (f['Name'][:10], verze(f['Name']))
+# při stejném dni a verzi má přednost bezztrátový WAV (Disk ho přehraje) před kopií v Opusu a dalšími formáty
+zk_klic = lambda f: (f['Name'][:10], verze(f['Name']), f['Name'].lower().endswith('.wav'))
 # novější nahrávání; finální stopy (přímo ve složce nahrávání nebo v WAV/MP3) před pracovními mixy v jiných podsložkách
 st_klic = lambda f: (f['Path'].split('/')[0][:7], len(f['Path'].split('/')) == 2 or f['Path'].split('/')[1] in ('WAV', 'MP3'), verze(f['Name']), f['Name'].lower().endswith('.mp3'))
 
