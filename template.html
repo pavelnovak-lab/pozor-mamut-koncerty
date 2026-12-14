@@ -377,6 +377,7 @@ function nahr(jm) {
       const m = s.m || {}, o = [];
       (m.plakaty || []).forEach(p => o.push(`<a href="${p.vel}" target="_blank" rel="noopener" title="Plakát"><img src="${p.mal}" alt="Plakát ${esc(s.d)}" loading="lazy"></a>`));
       if ((m.pisne || []).length || (m.playlist || []).length) o.push(`<button type="button" data-pl="${i}" aria-expanded="false">playlist${m.pisne ? ' (' + m.pisne.length + ')' : ''}</button>`);
+      else if ((m.strip || []).length) o.push(`<button type="button" data-pl="${i}" aria-expanded="false" title="Playlist se nedochoval; písničky podle videí z koncertu">z videí (${m.strip.length})</button>`);
       if (m.fotky) o.push(`<a href="${m.fotky}" target="_blank" rel="noopener" title="Fotky na kapelním Disku">fotky<span class="lock">*</span></a>`);
       (m.pozvanky || []).forEach((u, j, v) => o.push(`<a href="${u}" target="_blank" rel="noopener" title="Videopozvánka na kapelním Disku">pozvánka${v.length > 1 ? ' ' + (j + 1) : ''}<span class="lock">*</span></a>`));
       if (m.videa) o.push(`<a href="${m.videa}" target="_blank" rel="noopener" title="Videa na kapelním Disku">videa<span class="lock">*</span></a>`);
@@ -384,7 +385,7 @@ function nahr(jm) {
       return `<div class="mat">${o.join('')}</div>`;
     };
     $('#tb').innerHTML = rows.map((s, i) => `<tr id="k-${s.s}"><td class="d">${s.d}</td><td>${esc(s.mesto || '')}</td><td>${esc(s.akce || '')}${s.sestava ? `<span class="sest">${esc(s.sestava)}</span>` : ''}</td><td class="k">${esc(s.kapely || '')}</td><td class="m">${mat(s, i)}</td></tr>`
-      + `<tr class="pl" id="pl-${i}" hidden><td colspan="5">${(s.m && s.m.pisne) ? '<ol>' + s.m.pisne.map(p => '<li>' + (NAHR[p] ? `<a href="pisnicky.html#p-${NAHR[p].id}" title="Všechno o písničce">${esc(p)}</a>` : esc(p)) + nahr(p) + '</li>').join('') + '</ol>' : ''}${(s.m && s.m.playlist || []).map(p => `<div class="src"><a href="${p.vel}" target="_blank" rel="noopener">Papír s playlistem</a></div>`).join('')}</td></tr>`).join('');
+      + `<tr class="pl" id="pl-${i}" hidden><td colspan="5">${(s.m && s.m.pisne) ? '<ol>' + s.m.pisne.map(p => '<li>' + (NAHR[p] ? `<a href="pisnicky.html#p-${NAHR[p].id}" title="Všechno o písničce">${esc(p)}</a>` : esc(p)) + nahr(p) + '</li>').join('') + '</ol>' : ''}${(s.m && !s.m.pisne && s.m.strip) ? '<p class="src">Střípek playlistu podle videí – není celý, pořadí podle čísel videí.</p><ul>' + s.m.strip.map(x => '<li>' + (NAHR[x.p] ? `<a href="pisnicky.html#p-${NAHR[x.p].id}" title="Všechno o písničce">${esc(x.p)}</a>` : esc(x.p)) + (x.asi ? ' <small>(asi)</small>' : '') + '</li>').join('') + '</ul>' : ''}${(s.m && s.m.playlist || []).map(p => `<div class="src"><a href="${p.vel}" target="_blank" rel="noopener">Papír s playlistem</a></div>`).join('')}</td></tr>`).join('');
     window.__rowsSel = rows;
   };
   $('#filtry').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.r; draw(); });

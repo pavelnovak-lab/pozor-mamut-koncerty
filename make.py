@@ -284,9 +284,12 @@ def koncert_kratce(d):
 # Fotky a videa/RRRR/RRRR-MM-DD Místo, akce/RRRR-MM-DD Místo, akce – (nebo -) Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4
 # Za pomlčkou písnička (víc v jednom videu přes „ + “), „(asi)“ = nejisté, „(kus)“/„(útržek)“ = jen část písničky.
 # Druh místo písničky (sestřih, koncert, rozhovor…) se k písničkám nepřiřazuje. Video bez písničky jde do „K určení“.
+# covery, které nehrajeme pravidelně: do katalogu písniček nejdou (ve střípku playlistu ano)
+COVERY = {'personaljesus', 'padesat'}
 DRUHY_VIDEA = {'sestrih', 'koncert', 'celykoncert', 'rozhovor', 'videopozvanka', 'zaznam', 'atmosfera', 'publikum'}
 ZNACKY_VIDEA = {'asi', 'kus', 'útržek', 'utrzek', 'celá', 'cela'}
 videa_neznama, videa_nepoznana = collections.defaultdict(list), []
+stripky = collections.defaultdict(list)  # koncert bez playlistu: písničky z názvů videí (číslo videa, písnička, asi)
 for f in fv:
     casti = f['Path'].split('/')
     if f['IsDir'] or not VID.search(f['Name']) or not re.fullmatch(r'\d{4}', casti[0]): continue
@@ -305,6 +308,8 @@ for f in fv:
     if not za: videa_neznama[d].append(v); continue
     if bez_hacku(za) in DRUHY_VIDEA: continue
     for n in za.split(' + '):
+        stripky[d].append((int(nn) if nn else 999, n.strip(), v['asi']))
+        if bez_hacku(n) in COVERY: continue
         if klic_pisne(n) in katalog: katalog[klic_pisne(n)].setdefault('videa', []).append(v)
         else: videa_nepoznana.append(f['Name'])
 k_urceni = [dict(k=koncert_kratce(d), s=d, slozka=mat[d]['videa'], pisne=mat[d]['pisne'], videa=sorted(v, key=lambda x: x['nn']))
@@ -420,6 +425,13 @@ def materialy(r):
                fotky=m['fotky'] if patri(m['zdroj'].get('fotky', '')) else None,
                videa=m['videa'] if patri(m['zdroj'].get('videa', '')) else None,
                pozvanky=[p['url'] for p in m['pozvanky'] if patri(p['src'])])
+    # střípek playlistu z názvů videí (jen když papírový playlist chybí); pořadí podle čísel videí
+    if not m['pisne'] and stripky.get(d) and patri(m['zdroj'].get('videa', '')):
+        vid = {}
+        for nn, n, asi in sorted(stripky[d]):
+            jm = katalog[klic_pisne(n)]['p'] if klic_pisne(n) in katalog else n
+            vid[jm] = vid.get(jm, True) and asi
+        out['strip'] = [dict(p=n, asi=a) for n, a in vid.items()]
     return {k: v for k, v in out.items() if v}
 seznam = [dict(d=fmt(r['d']), r=rok(r), s=str(r['d']), mesto=r['mesto'], akce=r['akce'], kapely=', '.join(r['kapely']), sestava=sestava_web(r['sestava']), odkazy=r['odkazy'], m=materialy(r))
           for r in sorted(kon, key=lambda r: str(r['d']), reverse=True)]
