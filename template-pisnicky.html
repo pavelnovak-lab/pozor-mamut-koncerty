@@ -47,8 +47,8 @@ __STYLE__
     <h2>Všechny písničky</h2>
     <p class="sub">Z playlistů, nahrávek ze zkušebny a ze studia a z textů na kapelním Disku. Nahoře písničky s nejnovější nahrávkou nebo textem. Klikněte na název písničky: ukáže se, kdy a kde jsme ji hráli, všechny nahrávky, texty a videa.</p>
     <div class="filters" id="filtry" role="group" aria-label="Které písničky"></div>
-    <div class="tbl"><table class="ptbl"><thead><tr><th>Písnička</th><th>Poslední záznam</th><th>Naživo</th><th>Nahrávky, text, videa</th></tr></thead><tbody id="tb"></tbody></table></div>
-    <p class="legend">🎥 = video z koncertu (rok; „kus“ = jen část písničky, „?“ = písnička nejistá). * Nahrávky, texty a videa jsou na kapelním Google Disku, otevřou se jen členům kapely. „Zkušebna“ a „studio“ vedou na nejnovější nahrávku. „Text“ je opravený text, „koncept“ strojový přepis z nahrávky k opravě. Odkazy s ▶ jsou veřejné.</p>
+    <div class="tbl"><table class="ptbl"><thead><tr><th>Písnička</th><th>Tempo</th><th>Poslední záznam</th><th>Naživo</th><th>Nahrávky, text, videa</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="legend">🎥 = video z koncertu (rok; „kus“ = jen část písničky, „?“ = písnička nejistá). * Nahrávky, texty a videa jsou na kapelním Google Disku, otevřou se jen členům kapely. „Zkušebna“ a „studio“ vedou na nejnovější nahrávku. Tempo je změřené automaticky z nejnovější studiové (jinak zkušebnové) nahrávky, „≈“ = neověřené, může vyjít i dvojnásobné nebo poloviční. „Text“ je opravený text, „koncept“ strojový přepis z nahrávky k opravě. Odkazy s ▶ jsou veřejné.</p>
   </section>
 
   <section id="urcit" hidden>
@@ -94,6 +94,7 @@ let sel = 0;
 const draw = () => {
   $('#filtry').innerHTML = FILTRY.map((f, i) => `<button type="button" aria-pressed="${i === sel}" data-i="${i}">${f[0]}</button>`).join('');
   $('#tb').innerHTML = PODLE_ZAZNAMU.filter(FILTRY[sel][1]).map(p => `<tr id="p-${p.id}" class="${p.n ? '' : 'nehrano'}"><td class="p"><button type="button" class="pn" data-id="${p.id}" aria-expanded="false">${esc(p.p)}</button>${p.pozn ? `<span class="sest">${esc(p.pozn)}</span>` : ''}</td>`
+    + `<td class="h">${p.bpm ? `<span title="${esc(p.bpm_z)}">${p.bpm}</span><small>BPM${p.bpm_z.startsWith('ověřeno') ? '' : ' ≈'}</small>` : '–'}</td>`
     + `<td class="h">${p.zaznam ? datum(p.zaznam_d || p.zaznam) + `<small>${p.zaznam_co}</small>` : '–'}</td>`
     + `<td class="h">${p.n ? p.n + '×' + `<small>${p.prvne === p.naposled ? esc(p.naposled) : 'naposled ' + esc(p.naposled)}</small>` : '–'}</td>`
     + `<td>${odkazy(p)}</td></tr>`).join('');
@@ -121,7 +122,7 @@ const detailHtml = id => {
   if (dalsi.length) o.push(`<h4>Další</h4><ul>${dalsi.map(h => li('', h)).join('')}</ul>`);
   if (!o.length) o.push('<p class="odkaz">K písničce zatím nic nemáme.</p>');
   o.push(`<p class="odkaz">Odkaz na tuhle písničku: <a href="#p-${id}">pisnicky.html#p-${id}</a> · * jen pro kapelu (Disk)</p>`);
-  return `<tr class="det" data-det="${id}"><td colspan="4"><div class="det">${o.join('')}</div></td></tr>`;
+  return `<tr class="det" data-det="${id}"><td colspan="5"><div class="det">${o.join('')}</div></td></tr>`;
 };
 const prepni = (id, otevrit) => {
   const b = document.querySelector(`button.pn[data-id="${id}"]`); if (!b) return;

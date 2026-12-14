@@ -314,9 +314,10 @@ OBALY = {bez_hacku(n): 'obrazky/' + o for o, ns in {
     'obal-2026-12-1-ganga-vstat.jpg': ['Jihlavská Ganga', 'Vstát a jít'],
     'obal-2026-12-2-kopretina-kladivarka.jpg': ['Poslední kopretina', 'Kladivářka'],
     'obal-2026-12-3-cas-muzy.jpg': ['Je správnej čas', 'Múzy']}.items() for n in ns if os.path.exists(TU + '/obrazky/' + o)}
-katalog_web = []; detail = {}
+katalog_web = []; detail = {}; vyber_tempa = {}
 for kl, z in katalog.items():
     zk = max(z['zk'], key=zk_klic) if z['zk'] else None; st = max(z['st'], key=st_klic) if z['st'] else None
+    vyber_tempa[kl] = (st, 'Písničky/Studio a desky') if st else (zk, 'Písničky/Zkušebna')
     hr = sorted(z['hrano'])
     # poslední záznam: nahrávka ze zkušebny, studio (měsíc nahrávání), text; koncepty z přepisu se nepočítají.
     # Nahrávka ze zkušebny se řadí stejně jako text podle toho, kdy přibyla na Disk (pozdější z data v názvu
@@ -344,6 +345,11 @@ for kl, z in katalog.items():
         st=[dict(r=f['Path'].split('/')[0], t='/'.join(f['Path'].split('/')[1:]), url=DRIVE_F.format(f['ID']),
                  fin=len(f['Path'].split('/')) == 2 or f['Path'].split('/')[1] in ('WAV', 'MP3')) for f in sorted(z['st'], key=st_klic, reverse=True)],
         texty=sorted(z.get('texty', []), key=lambda t: (['text', 'fotka', 'pro DistroKid', 'koncept'].index(t['druh']), t['t'])))
+# tempo (BPM) z nejnovější studiové, jinak zkušebnové nahrávky; měření v cache data/tempa.json (viz tempa.py)
+import tempa
+TEMPA = tempa.tempa(vyber_tempa, ROOT)
+for x in katalog_web:
+    t = TEMPA.get(x['id']); x['bpm'] = t and t['bpm']; x['bpm_z'] = t and ('ověřeno ručně' if t['rucne'] else 'změřeno z nahrávky ' + t['zdroj'])
 katalog_web.sort(key=lambda x: (-x['n'], bez_hacku(x['p'])))  # pro žebříček; stránka si řadí sama podle posledního záznamu
 pisne = [x for x in katalog_web if x['n']]
 
