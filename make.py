@@ -230,7 +230,8 @@ MESICE = 'leden|únor|březen|duben|květen|červen|červenec|srpen|září|ří
 def nazev_pisne(nazev):
     n = re.sub(r'\.[A-Za-z0-9]{2,5}$', '', nazev).replace('_', ' ')
     n = re.sub(r'^\d{4}(-\d{2}){0,2}\s*', '', n); n = re.sub(r'^\d{1,2}\s*-\s*', '', n)
-    n = re.sub(r'^\[[^]]*\]\s*|^Pozor mamut\s*-\s*', '', n, flags=re.I)
+    n = re.sub(r'^\[[^]]*\]\s*|^(Pozor\s+)?mamut\s*-\s*', '', n, flags=re.I)
+    n = re.sub(r'\s*-?\s*mastered$', '', n, flags=re.I)  # MAMUT - SOUSTRUZNICE 2 Mastered → Soustružnice
     n = re.sub(r'\s+[–-]\s+videoklip.*$', '', n, flags=re.I)
     n = re.sub(r'\s*\(.*?\)', '', n); n = re.sub(r'\s+-\s+studio.*$|\s+mix\s*\d+$|\s+\d+\.?\s*(mix|verze)$', '', n, flags=re.I)
     n = re.sub(rf'\s+({MESICE})\s+\d{{4}}$', '', n, flags=re.I); n = re.sub(r'\s+\d+$', '', n).strip(' -')
