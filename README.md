@@ -35,6 +35,11 @@ videoklip a obal. Odkaz na písničku: `pisnicky.html#p-<klíč>` (název bez h�
 Datum koncertu vede na `index.html#k-RRRR-MM-DD`, kde se koncert zvýrazní a rozbalí playlist; písničky
 v playlistech u koncertů odkazují zpátky na detail písničky.
 
+## Studiové nahrávky
+`Písničky/Studio a desky/RRRR[-MM] Název nahrávání/…` – hotové desky (`2020 Super zvíře`). Rozpracovaná deska má souhrnnou
+složku se slovem „deska“ a v ní nahrávání jako podsložky s rokem na začátku (`2026 rozpracovaná 2. deska/2024 1. dvojsingl – …/WAV|MP3|Obal`);
+`make.py` souhrnnou úroveň z cesty vynechá. Finální stopy = přímo ve složce nahrávání nebo ve `WAV`/`MP3`.
+
 ## Vydávání hudby
 
 `distribuce.html` je ručně psaná stránka o distributorech (`template-distribuce.html`, jen sdílí styl).

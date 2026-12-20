@@ -75,7 +75,7 @@ def tempa(vyber, root):
         if f['ID'] not in cache:
             with tempfile.TemporaryDirectory() as td:
                 cil = os.path.join(td, 'a' + os.path.splitext(f['Name'])[1])
-                r = subprocess.run(['rclone', 'copyto', root + slozka + '/' + f['Path'], cil], capture_output=True)
+                r = subprocess.run(['rclone', 'copyto', root + slozka + '/' + f.get('Plna', f['Path']), cil], capture_output=True)
                 bpm = zmer(cil) if r.returncode == 0 else None
             cache[f['ID']] = dict(bpm=bpm, soubor=f['Path']); zmena = True
             print(f'tempo: {f["Path"]} → {bpm}')

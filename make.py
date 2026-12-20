@@ -200,6 +200,7 @@ for d, m in mat.items():
 # --- nahrávky písniček: nejnovější ze zkušebny a ze studia (jen pro kapelu, odkazy na Disk) ---
 # Zkušebna: Písničky/Zkušebna/RRRR/RRRR-MM-DD Název písničky[ N].ext
 # Studio:   Písničky/Studio a desky/RRRR[-MM] Název nahrávání/…/[NN-]Název písničky[ - studio RR - mix N].ext
+#           nebo o úroveň hlouběji v souhrnné složce desky: Studio a desky/RRRR … deska/RRRR[-MM] Název nahrávání/…
 # Název souboru bez data a čísla stopy = název písničky; varianty názvů ve VARIANTY.
 def fmt(d):
     return d.strftime('%-d. %-m. %Y') if isinstance(d, dt.date) else str(d)
@@ -215,6 +216,11 @@ nahravky_zk = [f for f in lsjson('Písničky/Zkušebna', cas=True) if not f['IsD
                and DATUM.match(f['Name'][:7] + '-01') and not re.search(r'K určení|Celá zkouška', f['Path'])]
 nahravky_st = [f for f in lsjson('Písničky/Studio a desky') if not f['IsDir'] and AUDIO.search(f['Name'])
                and not re.search(r'STOPY|mixdown', f['Path'], re.I)]
+# souhrnná složka desky („2026 rozpracovaná 2. deska/2024 1. dvojsingl – …/WAV/…“): nahrávání je až podsložka
+# s rokem na začátku, souhrnnou úroveň z cesty vynechá; plnou cestu nechá v 'Plna' (stahování v tempa.py)
+for f in nahravky_st:
+    c = f['Path'].split('/')
+    if len(c) > 2 and 'deska' in c[0].lower() and re.match(r'\d{4}', c[1]): f['Plna'] = f['Path']; f['Path'] = '/'.join(c[1:])
 # při stejném dni a verzi má přednost bezztrátový WAV (Disk ho přehraje) před kopií v Opusu a dalšími formáty
 zk_klic = lambda f: (f['Name'][:10], verze(f['Name']), f['Name'].lower().endswith('.wav'))
 # novější nahrávání; finální stopy (přímo ve složce nahrávání nebo v WAV/MP3) před pracovními mixy v jiných podsložkách
