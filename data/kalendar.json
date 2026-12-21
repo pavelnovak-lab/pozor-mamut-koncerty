@@ -1,12 +1,6 @@
 {
  "akce": [
   {
-   "nazev": "Odeslat Múzy a Je správnej čas na streamovací platformy",
-   "misto": "DistroKid",
-   "od": "2026-12-20",
-   "do": "2026-12-21"
-  },
-  {
    "nazev": "Zkouška Pozor Mamut",
    "misto": "",
    "od": "2027-01-03T17:00:00+01:00",
@@ -17,7 +11,13 @@
    "misto": "",
    "od": "2027-01-10T17:00:00+01:00",
    "do": "2027-01-10T19:30:00+01:00"
+  },
+  {
+   "nazev": "Zkouška Pozor Mamut",
+   "misto": "",
+   "od": "2027-01-17T17:00:00+01:00",
+   "do": "2027-01-17T19:30:00+01:00"
   }
  ],
- "kdy": "2026-12-20T23:17"
+ "kdy": "2026-12-21T10:59"
 }

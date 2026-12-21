@@ -290,9 +290,12 @@ def koncert_kratce(d):
 # --- videa z koncertů u písniček ---
 # Fotky a videa/RRRR/RRRR-MM-DD Místo, akce/RRRR-MM-DD Místo, akce – (nebo -) Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4
 # Za pomlčkou písnička (víc v jednom videu přes „ + “), „(asi)“ = nejisté, „(kus)“/„(útržek)“ = jen část písničky.
-# Druh místo písničky (sestřih, koncert, rozhovor…) se k písničkám nepřiřazuje. Video bez písničky jde do „K určení“.
+# Druh místo písničky (sestřih, koncert, rozhovor…) se k písničkám nepřiřazuje, video jiné kapely (jméno z evidence koncertů) se vynechá. Video bez písničky jde do „K určení“.
 # covery, které nehrajeme pravidelně: do katalogu písniček nejdou (ve střípku playlistu ano)
 COVERY = {'personaljesus', 'padesat'}
+# video jiné kapely z koncertu („2025-03-22 Praha – Duhaj (Jana J.) 09.mov“): na web nepatří vůbec
+# (písnička stejného jména jako kapela má přednost)
+CIZI_KAPELY = ({bez_hacku(k) for k in kap} | {bez_hacku(k) for k in ALIAS}) - set(katalog)
 DRUHY_VIDEA = {'sestrih', 'koncert', 'celykoncert', 'rozhovor', 'videopozvanka', 'zaznam', 'atmosfera', 'publikum'}
 ZNACKY_VIDEA = {'asi', 'kus', 'útržek', 'utrzek', 'celá', 'cela'}
 videa_neznama, videa_nepoznana = collections.defaultdict(list), []
@@ -313,7 +316,7 @@ for f in fv:
     v = dict(url=DRIVE_F.format(f['ID']), s=d, k=koncert_kratce(d), nn=nn, autor='' if autor in ('neznámý', '') else autor,
              asi='asi' in [z.lower() for z in zav], kus=bool({'kus', 'útržek', 'utrzek'} & {z.lower() for z in zav}))
     if not za: videa_neznama[d].append(v); continue
-    if bez_hacku(za) in DRUHY_VIDEA: continue
+    if bez_hacku(za) in DRUHY_VIDEA or bez_hacku(za) in CIZI_KAPELY: continue
     for n in za.split(' + '):
         stripky[d].append((int(nn) if nn else 999, n.strip(), v['asi']))
         if bez_hacku(n) in COVERY: continue

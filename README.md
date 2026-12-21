@@ -63,5 +63,5 @@ noční běh ho sám zpracuje.
 
 ## Videa z koncertů u písniček
 Video ve `Fotky a videa/RRRR/…` se přiřadí k písničce podle názvu: `RRRR-MM-DD Místo, akce – Písnička[ + Písnička] [(asi)] [(kus)] (autor) NN.mp4`.
-Druh místo písničky (`sestřih`, `koncert`, `rozhovor`) se nepřiřazuje. Video bez písničky je na `pisnicky.html` v sekci
+Druh místo písničky (`sestřih`, `koncert`, `rozhovor`) se nepřiřazuje. Video jiné kapely (za pomlčkou jméno kapely z evidence koncertů, např. `– Duhaj`) se na web nedostane vůbec. Video bez písničky je na `pisnicky.html` v sekci
 „Videa k určení“ s playlistem koncertu. Neznámý název písničky noční běh nahlásí. Obaly dvojsinglů: `obrazky/obal-RRRR-MM-N-….jpg`, ke kterým písničkám patří, určuje slovník `OBALY` v make.py.
