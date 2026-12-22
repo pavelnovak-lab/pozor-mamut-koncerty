@@ -467,7 +467,7 @@ obrys = json.load(open(TU + '/data/cz_obrys.json'))
 logo = open(LOGO, encoding='utf-8').read()
 ikona = '<link rel="icon" href="data:image/webp;base64,' + base64.b64encode(open(TU + '/data/logo.webp', 'rb').read()).decode() + '">\n'
 STRANKY = [('index.html', 'Koncerty'), ('pisnicky.html', 'Písničky'), ('distribuce.html', 'Vydávání'),
-           ('penize.html', 'Peníze'), ('zkusebna.html', 'Zkušebna'), ('poslechy.html', 'Poslechy'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
+           ('penize.html', 'Peníze'), ('zkusebna.html', 'Zkušebna'), ('poslechy.html', 'Poslechy'), ('katalog.html', 'Katalog'), ('https://pavelnovak-lab.github.io/pozor-mamut-merch/', 'Trička')]
 import lastfm
 if not (lastfm.klic() or os.path.exists(lastfm.SNIMEK)):  # Poslechy v menu, až budou data z last.fm
     STRANKY = [s for s in STRANKY if s[0] != 'poslechy.html']
@@ -477,7 +477,7 @@ MOTIV_HEAD = '<script>\n' + open(TU + '/motiv.js', encoding='utf-8').read() + '<
 MOTIV_BTN = '<button class="motiv" type="button" title="Přepnout světlý a tmavý motiv" aria-label="Přepnout světlý a tmavý motiv"><svg class="mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>'
 MOTIV_JS = ''
 def nav(sablona):
-    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-zkusebna.html': 'zkusebna.html', 'template-poslechy.html': 'poslechy.html'}[sablona]
+    tady = {'template.html': 'index.html', 'template-pisnicky.html': 'pisnicky.html', 'template-distribuce.html': 'distribuce.html', 'template-penize.html': 'penize.html', 'template-zkusebna.html': 'zkusebna.html', 'template-poslechy.html': 'poslechy.html', 'template-katalog.html': 'katalog.html'}[sablona]
     return ('<nav class="podstr" aria-label="Stránky">' + ''.join(
         f'<a href="{u}"' + (' aria-current="page"' if u == tady else '') + f'>{t}</a>' for u, t in STRANKY) + MOTIV_BTN + '</nav>')
 def stranka(sablona, data):
@@ -513,6 +513,14 @@ try:
         .replace('__POSLECHY__', obsah).replace('__AKT__', kdy))
 except Exception as ex:
     print('poslechy.html se nepodařilo sestavit:', ex)
+# katalog: filmy, alba, knihy, noty z Disku s hodnoceními (generátor a data v ~/Dropbox/Kapela/katalog, mimo repo);
+# jen seznam titulů, žádné odkazy ke stažení. Při chybě nechá poslední katalog.html být.
+try:
+    sys.path.insert(0, os.path.expanduser('~/Dropbox/Kapela/katalog'))
+    import katalog
+    open(TU + '/katalog.html', 'w', encoding='utf-8').write(katalog.stranka(katalog.sestav(tise=True), nav('template-katalog.html')))
+except Exception as ex:
+    print('katalog.html se nepodařilo sestavit:', ex)
 print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, km {cesty.get("km")}; pisnicky.html: {len(katalog_web)} písniček')
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
