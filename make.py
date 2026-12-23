@@ -47,6 +47,30 @@ for r in ws.iter_rows(min_row=2, values_only=True):
 
 def rok(r): return r['d'].year if isinstance(r['d'], dt.date) else int(str(r['d'])[:4])
 
+# --- concerts.csv pro kapelní web pozormamut.cz (čte ho z GitHub Pages, ne z FTP) ---
+# Jediný zdroj je evidence: koncerty za posledních 365 dní a budoucí, se stavem odehráno/plánováno.
+# Soukromé akce (narozeniny, svatby) na veřejný web nejdou; ručně jde řádek vyřadit sloupcem „Na web“ = ne,
+# zvýraznit sloupcem „Zvýraznit“ (ano). Den v týdnu si web počítá sám z data.
+# zvýraznění převzaté z ručně psaného concerts.csv na serveru (23. 12. 2026), dokud evidence nemá sloupec „Zvýraznit“
+ZVYRAZNIT_DRIV = {'2026-04-11', '2026-09-17', '2026-10-03', '2026-11-07', '2027-02-06'}
+def concerts_csv():
+    dnes = dt.date.today(); out = []
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        x = dict(zip(H, r)); d = datum(x.get('Datum'))
+        if not isinstance(d, dt.date) or (x.get('Stav') or '').strip() not in ('odehráno', 'plánováno'): continue
+        if d < dnes - dt.timedelta(days=365): continue
+        akce = (x.get('Klub / akce') or '').strip()
+        if str(x.get('Na web') or '').strip().lower() in ('ne', 'n', 'x', '0'): continue
+        if not x.get('Na web') and re.search(r'narozenin|svatb|soukrom', akce + ' ' + str(x.get('Poznámka') or ''), re.I): continue
+        odk = [o.split('|', 1)[1].strip() for o in re.split(r';\s*', x.get('Odkazy') or '') if '|' in o]
+        zv = 'ano' if str(x.get('Zvýraznit') or '').strip().lower() in ('ano', 'a', 'x', '1', 'true') or ('Zvýraznit' not in H and str(d) in ZVYRAZNIT_DRIV) else ''
+        out.append((d, [d.strftime('%d.%m.%Y'), akce, (x.get('Město') or '').strip(), (x.get('Hráli s námi') or '').strip(), zv, odk[0] if odk else '']))
+    buf = io.StringIO(); w = csv.writer(buf, delimiter=';', lineterminator='\r\n')
+    w.writerow(['datum', 'místo', 'město', 'popis', 'zvýraznit', 'odkaz'])
+    for _, radek in sorted(out, key=lambda t: t[0]): w.writerow(radek)
+    open(TU + '/concerts.csv', 'w', encoding='utf-8-sig', newline='').write(buf.getvalue())
+    return len(out)
+
 # --- obce: souřadnice z GeoNames ---
 # Jmenovců je hodně (Švihov 5×, Mostiště 2×). Přednost má obec v kraji Vysočina (kód 80),
 # kde kapela hraje nejčastěji; výjimky mimo Vysočinu určuje okres (kód GeoNames admin2).
@@ -522,6 +546,7 @@ try:
     open(TU + '/katalog.html', 'w', encoding='utf-8').write(katalog.stranka(katalog.sestav(tise=True), nav('template-katalog.html')))
 except Exception as ex:
     print('katalog.html se nepodařilo sestavit:', ex)
+print(f'concerts.csv: {concerts_csv()} koncertů pro pozormamut.cz')
 print(f'index.html: {len(kon)} koncertů, {len(mista)} míst, {len(kap)} kapel, km {cesty.get("km")}; pisnicky.html: {len(katalog_web)} písniček')
 bez_koncertu = sorted({m['zdroj'][k] for d, m in mat.items() for k in ('fotky', 'videa')
                        if m['zdroj'].get(k) and d not in {str(r['d']) for r in kon}
