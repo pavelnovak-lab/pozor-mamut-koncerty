@@ -253,7 +253,8 @@ const DATA = {"aktualizace":"2026-12-23","zdroje":[{"id":"filmy","nazev":"Filmy"
   const PORADI = Object.fromEntries(DATA.zdroje.map((z, i) => [z.id, i]));
   // výchozí řazení sbírky: nejlepší hodnocení nahoře, při shodě novější rok
   const HODNOCENI = {filmy: 'fp', serialy: 'fp', knihy: 'kp', audio: 'kp', alba: 'ah', videa: 'fp', vyuka: 'vp'};
-  function vychozi(z) { return HODNOCENI[z] ? {k: HODNOCENI[z], d: -1, k2: 'r', d2: -1} : null; }
+  const MALO_HLASU = 20;  // knihy s menším počtem hodnocení z Databáze knih jdou až za ty spolehlivě hodnocené
+  function vychozi(z) { return HODNOCENI[z] ? {k: HODNOCENI[z], d: -1, k2: 'r', d2: -1, malo: KNIZNI.has(z)} : null; }
   const stav = {z: 'filmy', q: '', oddil: '', druh: '', razeni: 'o', sort: vychozi('filmy'), limit: 100, otevrene: new Set(), zavrene: new Set(), vse: new Set()};
   $('akt').textContent = new Date(DATA.aktualizace).toLocaleDateString('cs-CZ');
 
@@ -328,6 +329,7 @@ const DATA = {"aktualizace":"2026-12-23","zdroje":[{"id":"filmy","nazev":"Filmy"
         const x = hod(a[0]), y = hod(b[0]);
         const px = x === null || x === undefined || x === '', py = y === null || y === undefined || y === '';
         if (px || py) return px - py;
+        if (stav.sort.malo) { const mx = (a[0].kh || 0) < MALO_HLASU, my = (b[0].kh || 0) < MALO_HLASU; if (mx !== my) return mx - my; }
         const c = (typeof x === 'number' ? x - y : cmp(String(x), String(y))) * d;
         if (c || !stav.sort.k2) return c || cmp(a[0].n, b[0].n);
         const x2 = SLOUPCE[stav.sort.k2](a[0]), y2 = SLOUPCE[stav.sort.k2](b[0]);  // podřazené kritérium, prázdné na konec
