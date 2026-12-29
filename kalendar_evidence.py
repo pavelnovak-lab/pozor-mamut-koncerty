@@ -15,7 +15,7 @@ Změny hlásí na ntfy. Stav (co kdy zapsal) je v ~/Dropbox/Kapela/pozor-mamut-k
     python3 kalendar_evidence.py              ostrý běh
     python3 kalendar_evidence.py --nanecisto  jen vypíše, co by udělal
 """
-import datetime as dt, json, os, re, subprocess, sys, urllib.request
+import base64, datetime as dt, json, os, re, subprocess, sys, urllib.request
 
 EVIDENCE = '1dOmgmKaVa_PUvLK5xsVWgj16uFG3HmGJehqh8xcXoa8'
 KALENDAR = 'ras1gl6plcck5cuqpftleba5m0@group.calendar.google.com'
@@ -60,15 +60,34 @@ def kapely(popis):
 
 
 def datum_z_bunky(s):
+    """„24. 4. 2027“ i „2027-04-24“ (tak Tabulky ukážou datum zapsané skriptem do nenaformátované buňky)."""
+    iso = re.match(r'^\s*(\d{4})-(\d{2})-(\d{2})', s or '')
+    if iso: return iso[0].strip()
     m = re.match(r'^\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})', s or '')
     return dt.date(int(m[3]), int(m[2]), int(m[1])).isoformat() if m else None
 
 
 def ntfy(text):
     print(text)
+    if NANECISTO: return
+    titul = '=?UTF-8?B?' + base64.b64encode('Koncerty z kalendáře'.encode()).decode() + '?='  # hlavička HTTP nesnese „ř“
+    try:
+        urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{TOPIC}', data=text.encode(), headers={'Title': titul}), timeout=30)
+    except OSError as ex:
+        print('ntfy se nepodařilo odeslat:', ex)  # evidence i stav už jsou zapsané
+
+
+def uloz(stav):
     if not NANECISTO:
-        urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{TOPIC}', data=text.encode(),
-                               headers={'Title': 'Koncerty z kalendáře'}), timeout=30)
+        with open(STAV + '.tmp', 'w', encoding='utf-8') as f: json.dump(stav, f, ensure_ascii=False, indent=1)
+        os.replace(STAV + '.tmp', STAV)
+
+
+def zapis_datum(radek, d):
+    """Datum do sloupce A, zobrazené jako v ostatních řádcích."""
+    if not NANECISTO:
+        gog('sheets', 'update', EVIDENCE, f'Koncerty!A{radek}', '--values-json', json.dumps([[d]]), '--input', 'USER_ENTERED')
+        gog('sheets', 'number-format', EVIDENCE, f'Koncerty!A{radek}', '--type', 'DATE', '--pattern', 'd. m. yyyy')
 
 
 def zapis(radek, sloupec, hodnota):
@@ -96,15 +115,22 @@ def main():
         nove['stav'] = '' if 'nepotvrz' in m.group(1).lower() else 'plánováno'
         popis = f"{dt.date.fromisoformat(nove['d']):%-d. %-m. %Y} {nove['mesto']}{', ' + nove['klub'] if nove['klub'] else ''}"
         if eid not in stav:
+            i, r = najdi(nove['d'])
+            if i:  # řádek je náš, jen se minule neuložil stav: převezmeme ho a dál spravujeme
+                b = lambda n: r[n] if len(r) > n else ''
+                stav[eid] = dict(d=nove['d'], mesto=b(2), klub=b(3), kapely=b(4), stav=b(5))
+                uloz(stav)
+        if eid not in stav:
             if nove['d'] in data_v_evidenci: continue  # koncert už v evidenci je (zapsal ho člověk)
             n = len(radky) + 1
             if not NANECISTO:
-                gog('sheets', 'update', EVIDENCE, f'Koncerty!A{n}', '--values-json', json.dumps([[nove['d']]]), '--input', 'USER_ENTERED')
+                zapis_datum(n, nove['d'])
                 gog('sheets', 'update', EVIDENCE, f'Koncerty!C{n}:G{n}', '--values-json',
                     json.dumps([[nove['mesto'], nove['klub'], nove['kapely'], nove['stav'], ZDROJ]], ensure_ascii=False), '--input', 'RAW')
             radky.append([f"{dt.date.fromisoformat(nove['d']):%-d. %-m. %Y}", '', nove['mesto'], nove['klub'], nove['kapely'], nove['stav'], ZDROJ])
             data_v_evidenci.add(nove['d'])
             stav[eid] = nove
+            uloz(stav)
             zpravy.append(f"přidáno: {popis}" + ('' if nove['stav'] else ' (nepotvrzeno, bez stavu)'))
             continue
         stare = stav[eid]; stare.pop('zmizelo', None)
@@ -119,7 +145,8 @@ def main():
             if k == 'd': ted = datum_z_bunky(ted) or ted
             if ted != (stare.get(k) or ''):
                 continue  # buňku přepsal člověk: necháme ji
-            zapis(radek, sl, nove[k]); zmeny.append(f"{POPISKY[k]} → {nove[k] or '(prázdné)'}")
+            zapis_datum(radek, nove[k]) if k == 'd' else zapis(radek, sl, nove[k])
+            zmeny.append(f"{POPISKY[k]} → {nove[k] or '(prázdné)'}")
             stare[k] = nove[k]
         if zmeny: zpravy.append(f"upraveno {popis}: " + ', '.join(zmeny))
     dnes = dt.date.today().isoformat()
@@ -127,10 +154,9 @@ def main():
         if eid not in videne and s['d'] >= dnes and not s.get('zmizelo'):
             zpravy.append(f"z kalendáře zmizel koncert {s['d']} {s.get('mesto', '')}: v evidenci zůstává, zkontroluj stav (zrušeno?)")
             s['zmizelo'] = True
+    uloz(stav)
     if zpravy: ntfy('\n'.join(zpravy))
     else: print('kalendář → evidence: beze změny')
-    if not NANECISTO:
-        json.dump(stav, open(STAV, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
